@@ -19,7 +19,7 @@
 seo_title = "Publications | TITAN"
 meta_description = "Explore TITAN publications and foundational work by members of the team."
 title = "Research publications"
-intro = "TITAN publications will be added as the work progresses. The study below is earlier work by members of the team that helped motivate the center's research program."
+intro = "TITAN publications will be added as the work progresses. Below is related work by members of the team, including the study that helped motivate the center's research program."
 
 [center]
 heading = "TITAN publications"
@@ -27,6 +27,18 @@ entries = []
 
 [foundational]
 heading = "Foundational work"
+
+# Newest first. PubMed lists only an NHGRI K99 grant (HG013345) for this
+# review, not the TITAN award, so it sits here rather than under [center].
+[[foundational.entries]]
+label = "Team review"
+title = "Beyond the gene: decoding alternative isoforms"
+authors = "Mattioli and Bulyk."
+journal = "Trends in Genetics"
+details = "42, 684–700"
+year = 2026
+summary = "Most human genes produce several transcripts, and many of these encode different protein isoforms. This review brings together evidence from long-read RNA sequencing, more sensitive proteomics and high-throughput perturbation of individual isoforms, which suggests that most alternative isoforms are made as proteins, differ biochemically and can be linked to disease. It makes the case for studying molecular processes isoform by isoform rather than gene by gene."
+link = { text = "Read the review", to = "https://pubmed.ncbi.nlm.nih.gov/41381320/" }
 
 [[foundational.entries]]
 label = "Foundational team research"
