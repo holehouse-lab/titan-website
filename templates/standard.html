@@ -1,0 +1,48 @@
+{#-
+  Layout for text pages (Join us, Contact): a page header followed by
+  sections with a heading on the left and copy on the right. Optional section
+  fields: anchor (the section's id, for links like "join#collaborate"),
+  subheading, list, after, status, links, button and show_contact_action.
+-#}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+<div class="container split-list">
+  {% for section in page.sections %}
+  <section class="split"{% if section.anchor is defined %} id="{{ section.anchor }}"{% endif %} aria-labelledby="section-{{ loop.index }}">
+    <div class="split-head">
+      <h2 id="section-{{ loop.index }}">{{ section.heading }}</h2>
+      {% if section.subheading is defined %}
+      <p class="subheading">{{ section.subheading }}</p>
+      {% endif %}
+    </div>
+    <div class="split-body">
+      {{ ui.paragraphs(section.body) }}
+      {% if section.list is defined %}
+      <ul class="list">
+        {% for item in section.list %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if section.after is defined %}
+      {{ ui.paragraphs(section.after) }}
+      {% endif %}
+      {% if section.status is defined %}
+      <p class="notice">{{ section.status }}</p>
+      {% endif %}
+      {% if section.show_contact_action is defined and section.show_contact_action %}
+      {{ ui.contact_action() }}
+      {% endif %}
+      {{ ui.item_links(section) }}
+      {% if section.button is defined %}
+      <div class="actions">{{ ui.button(section.button) }}</div>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,1741 @@
+/*
+ * TITAN website styles.
+ *
+ * Palette: ink and paper plus three sharp primaries, each with one job.
+ *   Blue   marks actions and navigation state.
+ *   Red    marks research questions.
+ *   Yellow marks availability and status.
+ * Red is dark enough (about 5:1 on white) to carry small text; yellow only
+ * ever sits behind ink text, never as text on white.
+ */
+
+:root {
+  --ink: #0b0b0c;
+  --paper: #ffffff;
+  --muted: #55555b;
+  --rule: #e2e2de;
+  --wash: #f4f4f1;
+  --blue: #1f3bff;
+  --red: #e3120b;
+  --yellow: #ffc800;
+
+  --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Pages span the full window; line lengths are capped on the text itself. */
+  --container: none;
+  --gutter: clamp(16px, 4vw, 80px);
+  --header-height: 76px;
+  --section-space: clamp(72px, 10vw, 144px);
+}
+
+/* ---------------------------------------------------------------- Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 32px);
+}
+
+/* On large displays everything sized in rem scales up a little, so a page
+   that fills the window keeps comfortable proportions. */
+@media (min-width: 1600px) {
+  html {
+    font-size: 106.25%;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 118.75%;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  padding: 1px 5px;
+  background: var(--wash);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--gutter);
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Read aloud by screen readers but not shown, e.g. "(opens in a new tab)". */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.preview-banner {
+  margin: 0;
+  padding: 8px var(--gutter);
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Small uppercase label with a colored square, used above headings. */
+.eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Offset centres the square on the first line of text when the label wraps. */
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.375em;
+  background: var(--blue);
+}
+
+/* ---------------------------------------------------------------- Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue) 0 50%, var(--red) 50% 75%, var(--yellow) 75% 100%);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-height);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  min-width: 0;
+}
+
+.brand {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
+/* The logo's drawing sits above its lettering, so it needs more height than
+   a plain text wordmark to keep the letters legible. */
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 50px;
+}
+
+/* Funder mark beside the logo: the official logo when supplied, otherwise
+   the funder's name over the program name. */
+.funder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding-left: clamp(12px, 1.6vw, 24px);
+  border-left: 1px solid var(--rule);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.funder-logo {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.funder-name {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.funder-program {
+  max-width: 16em;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-wrap: balance;
+}
+
+.funder:hover .funder-name {
+  color: var(--blue);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 10px 14px;
+  font-size: 1.125rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+  transition: color 0.15s ease;
+}
+
+.nav-list a:hover {
+  color: var(--blue);
+}
+
+.nav-list a[aria-current] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--blue);
+}
+
+.nav-mobile {
+  display: none;
+  flex: none;
+}
+
+.nav-mobile > summary {
+  padding: 10px 16px;
+  border: 1.5px solid var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.nav-mobile > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-mobile[open] > summary {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* The header is sticky, so it is the containing block for this panel. */
+.nav-mobile-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100vh - var(--header-height) - 4px);
+  height: calc(100dvh - var(--header-height) - 4px);
+  overflow-y: auto;
+  padding: 16px var(--gutter) 48px;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+
+.nav-mobile-list {
+  list-style: none;
+}
+
+.nav-mobile-list a {
+  display: block;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+}
+
+.nav-mobile a[aria-current] {
+  color: var(--blue);
+}
+
+/* With eight tabs the header tightens in steps as the window narrows: first
+   the tab spacing, then the funder mark drops to its short name and the tabs
+   shrink a little, and finally the full-screen menu takes over. */
+@media (max-width: 1400px) {
+  .nav-list {
+    gap: 0;
+  }
+
+  .nav-list a {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .funder-program {
+    display: none;
+  }
+
+  .nav-list a {
+    padding-inline: 9px;
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .nav-mobile {
+    display: block;
+  }
+
+  html.menu-open {
+    overflow: hidden;
+  }
+}
+
+/* On phones the funder mark keeps only its short name. */
+@media (max-width: 640px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .brand-logo {
+    height: 40px;
+  }
+
+  .funder-program {
+    display: none;
+  }
+
+  .funder-logo {
+    height: 32px;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo {
+    height: 34px;
+  }
+
+  .funder-name {
+    font-size: 0.75rem;
+  }
+
+  .nav-mobile > summary {
+    padding-inline: 12px;
+  }
+}
+
+/* ---------------------------------------------------------------- Buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 22px;
+  border: 1.5px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-arrow {
+  transition: transform 0.15s ease;
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.btn--primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--ink);
+}
+
+.btn--secondary {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--secondary:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn--light {
+  background: #fff;
+  color: var(--blue);
+}
+
+.btn--light:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn--dark:hover {
+  background: var(--blue);
+}
+
+.btn--outline-light {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #fff;
+}
+
+.btn--outline-light:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- Home: hero */
+
+/* The hero is a dark stage for the molecular animation. On wide screens the
+   canvas fills the right of the hero behind the text and fades in from the
+   left; on narrow screens it sits above the text. */
+.hero {
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* The canvas covers only this area, so the caption bar below never sits on
+   top of the animation. */
+.hero-main {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.hero .eyebrow::before {
+  background: var(--yellow);
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0 0 0 40%;
+  z-index: -1;
+}
+
+.hero-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%);
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+}
+
+.hero-stage canvas:active {
+  cursor: grabbing;
+}
+
+/* The text column sits over the canvas, so only the text itself takes
+   pointer events and drags anywhere else reach the animation. */
+.hero-inner {
+  display: flex;
+  align-items: center;
+  min-height: clamp(520px, 74svh, 800px);
+  padding-block: clamp(56px, 8vw, 112px);
+  pointer-events: none;
+}
+
+.hero-text {
+  max-width: 38rem;
+  pointer-events: auto;
+}
+
+.hero-name {
+  margin: 0;
+  line-height: 1;
+}
+
+.hero-acronym {
+  display: block;
+  font-size: clamp(4.5rem, 12vw, 10rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.055em;
+}
+
+.hero-expansion {
+  display: block;
+  max-width: 19em;
+  margin-top: clamp(16px, 2vw, 24px);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.25rem, 2.1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* The letters that spell TITAN. */
+.hero-initial {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+/* Funder badge: front and centre, linking to NHGRI's CEGS awards. */
+.hero-funder {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-funder-name {
+  color: var(--yellow);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.hero-funder:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+.hero-funder:hover .hero-funder-name {
+  color: var(--blue);
+}
+
+.hero-title {
+  margin: clamp(32px, 4vw, 48px) 0 0;
+  font-size: clamp(1.75rem, 3.2vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-body {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+/* Buttons on the dark hero need hover colors that stay visible. */
+.hero .btn--primary:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.hero .btn--light:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.hero-foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero-foot-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 12px 48px;
+  padding-block: 20px 28px;
+}
+
+/* Live name of the stage the animation is showing, set by main.js. */
+.hero-now {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 1.5em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.hero-now::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45em;
+  background: var(--red);
+}
+
+.hero-now:empty::before {
+  content: none;
+}
+
+.hero-caption {
+  max-width: 60em;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .hero-stage {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    height: min(84vw, 460px);
+  }
+
+  .hero-stage canvas {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-inner {
+    min-height: 0;
+    padding-block: 8px 48px;
+  }
+
+  .hero-foot-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Home: health and disease */
+
+.biology {
+  margin-top: var(--section-space);
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.4vw, 36px);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--red);
+}
+
+.example-gene {
+  margin: 0 0 18px;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.example-title {
+  margin-bottom: 14px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.example p:not([class]) {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+/* Citations: small muted links, pushed to the foot of each card. */
+.example-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: auto 0 0;
+  padding-top: 20px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.example-sources a {
+  color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.example-sources a:hover {
+  color: var(--blue);
+}
+
+.biology-next {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  margin-top: 20px;
+  padding: clamp(32px, 4.5vw, 64px);
+  background: var(--ink);
+  color: #fff;
+}
+
+.biology-next :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.biology-next h3 {
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  letter-spacing: -0.035em;
+}
+
+.biology-next-body {
+  max-width: 40em;
+}
+
+.biology-next-body > p:not([class]) {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.biology-next .example-sources {
+  padding-top: 12px;
+}
+
+.biology-next .example-sources a {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.biology-next .example-sources a:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 1200px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .biology-next {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .examples {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Home: section heads */
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: end;
+  gap: 16px clamp(32px, 6vw, 96px);
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.section-head h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  letter-spacing: -0.035em;
+}
+
+.section-head p {
+  max-width: 36em;
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 860px) {
+  .section-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Split sections */
+
+.split-list {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.page-header + .split-list {
+  margin-top: 0;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px clamp(32px, 6vw, 96px);
+  padding-block: clamp(40px, 5vw, 64px);
+  border-top: 1px solid var(--rule);
+}
+
+.split-index {
+  margin: 0 0 16px;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.split h2 {
+  font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.03em;
+}
+
+.split-body {
+  max-width: 40em;
+}
+
+.subheading {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bulleted list with ruled rows and square blue markers. */
+.list {
+  margin: 4px 0 24px;
+  border-top: 1px solid var(--rule);
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding: 14px 0 14px 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  top: calc(14px + 0.8em - 4px);
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+}
+
+/* Status and availability messages: yellow square, quiet panel. */
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin: 24px 0 0;
+  padding: 16px 20px;
+  background: var(--wash);
+  font-size: 0.9375rem;
+}
+
+.notice::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.45em;
+  background: var(--yellow);
+}
+
+.empty-state {
+  padding: 24px;
+  border: 1px dashed #b9b9b3;
+  color: var(--muted);
+}
+
+.preview-notice {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1.5px dashed var(--red);
+  font-size: 0.9375rem;
+}
+
+.preview-notice-label {
+  margin-bottom: 6px;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------------- Home: invitations */
+
+.invites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: var(--section-space);
+}
+
+.invite {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 420px;
+  padding: clamp(32px, 4vw, 56px);
+}
+
+.invite h2 {
+  max-width: 14em;
+  margin-top: 12px;
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
+  letter-spacing: -0.035em;
+}
+
+.invite-body {
+  max-width: 34em;
+  margin: 0;
+}
+
+.invite .actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.invite--blue {
+  background: var(--blue);
+  color: #fff;
+}
+
+.invite--blue .eyebrow::before {
+  background: #fff;
+}
+
+.invite--blue :focus-visible {
+  outline-color: #fff;
+}
+
+.invite--yellow {
+  background: var(--yellow);
+}
+
+.invite--yellow .eyebrow::before {
+  background: var(--ink);
+}
+
+.invite--yellow :focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .invites {
+    grid-template-columns: 1fr;
+  }
+
+  .invite {
+    min-height: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- Inner page header */
+
+.page-header {
+  padding-block: clamp(64px, 10vw, 136px) clamp(48px, 6vw, 88px);
+}
+
+.page-header h1 {
+  max-width: 14em;
+  margin-top: 28px;
+  font-size: clamp(2.625rem, 6.4vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.lead {
+  max-width: 34em;
+  margin: clamp(24px, 3vw, 40px) 0 0;
+  font-size: clamp(1.1875rem, 1.9vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+/* Research questions are always set in red. */
+.question {
+  margin: 20px 0 24px;
+  color: var(--red);
+  font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------- Cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.2vw, 44px);
+  border: 1px solid var(--rule);
+  transition: border-color 0.15s ease;
+}
+
+/* Arriving from a link such as /projects/#cell-identity marks the card. */
+.card:target {
+  border-color: var(--ink);
+  box-shadow: inset 0 4px 0 var(--blue);
+}
+
+.card-index {
+  margin: 0 0 40px;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.card-title {
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  letter-spacing: -0.03em;
+}
+
+.card .question {
+  margin: 16px 0 20px;
+  font-size: 1.1875rem;
+}
+
+.card > p {
+  max-width: 38em;
+}
+
+.card-title + p {
+  margin-top: 16px;
+}
+
+.status-chip {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 32px;
+  padding: 5px 9px 4px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Resources: IsoChat */
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  margin-top: 20px;
+  padding: clamp(32px, 4.5vw, 64px);
+  background: var(--ink);
+  color: #fff;
+}
+
+.feature :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.feature-head {
+  display: flex;
+  flex-direction: column;
+}
+
+.feature h2 {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+.feature-tagline {
+  margin-top: 16px;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.feature-body {
+  max-width: 40em;
+}
+
+.feature-note {
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 860px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Members */
+
+.group {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+.page-header + .group {
+  padding-top: 0;
+}
+
+.group-title {
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  letter-spacing: -0.03em;
+}
+
+/* Portrait, name and affiliation on the left; focus and profile on the right,
+   matching the split sections used elsewhere. */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 28px clamp(32px, 6vw, 96px);
+  padding-block: clamp(32px, 4vw, 48px);
+  border-top: 1px solid var(--rule);
+}
+
+.profile-id {
+  display: grid;
+  grid-template-columns: minmax(112px, 168px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.profile-photo {
+  margin: 0;
+}
+
+/* Source portraits vary in shape, so all are cropped square, biased upward
+   to keep faces in frame. */
+.profile-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 22%;
+  background: var(--wash);
+}
+
+.profile-photo figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+}
+
+.profile-photo figcaption a {
+  text-underline-offset: 2px;
+}
+
+.person-role {
+  margin: 0;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.person-name {
+  margin-top: 10px;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  letter-spacing: -0.025em;
+}
+
+.person-institution {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.person-institution span {
+  display: block;
+}
+
+.person-location {
+  margin-top: 4px;
+}
+
+.profile-body {
+  max-width: 40em;
+}
+
+.person-focus {
+  margin-bottom: 16px;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.coordination {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.coordination .split {
+  border-top: 2px solid var(--ink);
+}
+
+.coordination-lead {
+  margin: 16px 0 0;
+  font-size: clamp(1.125rem, 1.5vw, 1.3125rem);
+  line-height: 1.45;
+}
+
+.coordination .figure {
+  margin-top: 32px;
+}
+
+@media (max-width: 860px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-id {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+
+/* ---------------------------------------------------------------- News and publications */
+
+.news-list {
+  list-style: none;
+}
+
+.news-item + .news-item {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.news-date {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.publication {
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--rule);
+}
+
+.publication + .publication {
+  margin-top: 16px;
+}
+
+.publication-label {
+  display: inline-block;
+  margin: 0;
+  padding: 5px 9px 4px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.publication-title {
+  margin-top: 24px;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.publication-citation {
+  margin: 12px 0 16px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------------------------------------------------------------- Approaches */
+
+/* Decorative strip of microscopy and network images under the page header. */
+.approach-index {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.approach-index ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+  border-top: 2px solid var(--ink);
+  list-style: none;
+}
+
+.approach-index a {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.approach-index a:hover {
+  color: var(--blue);
+}
+
+.approach-index-number {
+  flex: none;
+  padding-top: 0.15em;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* The index list above already ends in a rule. */
+.approach-index + .approach .split {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 860px) {
+  .approach-index ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .approach-index ol {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------- Figures */
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 28px 20px;
+}
+
+.figure-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 20px 16px;
+  margin-top: 32px;
+}
+
+.figure {
+  margin: 0;
+}
+
+/* Figures differ widely in shape, so each sits whole inside a fixed frame. */
+.figure-frame {
+  display: block;
+  aspect-ratio: 3 / 2;
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--rule);
+  background: #fff;
+  cursor: zoom-in;
+  transition: border-color 0.15s ease;
+}
+
+.figure-frame:hover {
+  border-color: var(--ink);
+}
+
+.figure-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.figure figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.figure-grid--compact figcaption {
+  font-size: 0.8125rem;
+}
+
+.figure-credit {
+  display: block;
+  margin-top: 6px;
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Full-size figure viewer, a <dialog> built by site.js. */
+.lightbox {
+  width: fit-content;
+  max-width: min(96vw, 1600px);
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: var(--ink);
+}
+
+.lightbox::backdrop {
+  background: rgba(11, 11, 12, 0.84);
+}
+
+.lightbox img {
+  display: block;
+  width: auto;
+  min-width: min(640px, 100%);
+  max-width: 100%;
+  height: auto;
+  max-height: calc(94vh - 140px);
+  margin-inline: auto;
+  padding: clamp(16px, 2vw, 32px);
+  object-fit: contain;
+}
+
+/* Zero width with full minimum width keeps a long caption from widening the
+   viewer beyond the image. */
+.lightbox-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  width: 0;
+  min-width: 100%;
+  padding: 16px clamp(16px, 2vw, 32px) 20px;
+  border-top: 1px solid var(--rule);
+}
+
+.lightbox-caption {
+  max-width: 60em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.lightbox-close {
+  flex: none;
+  padding: 8px 14px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------- Closing call to action */
+
+.closing {
+  margin-top: var(--section-space);
+}
+
+.closing-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 32px 48px;
+  padding-top: clamp(32px, 4vw, 48px);
+  border-top: 2px solid var(--ink);
+}
+
+.closing h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  letter-spacing: -0.035em;
+}
+
+.closing-text p {
+  max-width: 38em;
+}
+
+.closing-action {
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .closing-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .closing-action {
+    justify-self: start;
+  }
+}
+
+/* ---------------------------------------------------------------- Footer */
+
+.site-footer {
+  margin-top: var(--section-space);
+  padding-block: clamp(56px, 7vw, 96px) 36px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 40px;
+}
+
+.brand--footer {
+  display: inline-block;
+}
+
+.brand--footer .brand-logo {
+  height: clamp(84px, 9vw, 120px);
+}
+
+.footer-fullname {
+  margin: 16px 0 4px;
+  font-weight: 600;
+}
+
+.footer-descriptor {
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-mission {
+  max-width: 30em;
+  margin-top: 24px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-nav {
+  justify-self: end;
+}
+
+.footer-nav ul {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+}
+
+.footer-nav a {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--yellow);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.875rem;
+}
+
+.footer-bottom p {
+  max-width: 46em;
+}
+
+.footer-bottom a {
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+.footer-bottom a:hover {
+  color: var(--yellow);
+}
+
+@media (max-width: 760px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-nav {
+    justify-self: start;
+  }
+}
+
+/* ---------------------------------------------------------------- Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

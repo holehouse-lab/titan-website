@@ -1,0 +1,20 @@
+# News page copy (from A5). Publications have their own page; see
+# publications.toml.
+#
+# Center updates start empty. To add one, delete the `entries = []` line
+# under [updates] and add blocks such as
+#   [[updates.entries]]
+#   title = "..."
+#   date = "2027-01-15"
+#   summary = "..."
+#   link = { text = "Read more", to = "https://..." }    (optional)
+
+seo_title = "News | TITAN"
+meta_description = "Follow TITAN research, resource releases and community activities as the center develops."
+title = "News and updates"
+intro = "Follow TITAN research, resource releases and community activities as the center develops."
+
+[updates]
+heading = "Center updates"
+empty_message = "Updates will appear here as TITAN begins its research and launches resources and activities."
+entries = []

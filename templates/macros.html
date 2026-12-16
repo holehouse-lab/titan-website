@@ -1,0 +1,140 @@
+{#- Shared building blocks. Import with `with context` so macros can use link(), site, page and slug. -#}
+
+{% macro nav_link(item) -%}
+<a href="{{ link(item.slug) }}"{% if item.slug == slug %} aria-current="page"{% endif %}>{{ item.nav_label }}</a>
+{%- endmacro %}
+
+{#-
+  The funder mark beside the TITAN logo: the official logo once
+  site.funder.logo names a file in static/, otherwise a text badge.
+-#}
+{% macro funder_mark() %}
+<a class="funder" href="{{ site.funder.url }}">
+  {% if site.funder.logo %}
+  <img class="funder-logo" src="{{ asset(site.funder.logo) }}" alt="{{ site.funder.logo_alt }}">
+  {% else %}
+  <span class="funder-name">{{ site.funder.short_name }}</span>
+  <span class="funder-program">{{ site.funder.program }}</span>
+  {% endif %}
+</a>
+{% endmacro %}
+
+{#-
+  A button is any { text, to } pair from the content files. External links
+  get a diagonal arrow. With new_tab, the link opens in a new tab and says so
+  to screen readers; rel="noopener" stops the new page reaching back into ours.
+-#}
+{% macro button(target, style="primary", new_tab=false) -%}
+<a class="btn btn--{{ style }}" href="{{ link(target.to) }}"{% if new_tab %} target="_blank" rel="noopener"{% endif %}>{{ target.text }}{% if new_tab %}<span class="visually-hidden"> (opens in a new tab)</span>{% endif %}<span class="btn-arrow" aria-hidden="true">{{ "↗" if is_external(target.to) else "→" }}</span></a>
+{%- endmacro %}
+
+{#- Optional `links` arrays render only when the content supplies real destinations. -#}
+{% macro item_links(item, style="secondary", new_tab=false) -%}
+{% if item.links is defined and item.links %}
+<div class="actions">
+  {% for target in item.links %}
+  {{ button(target, style, new_tab) }}
+  {% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro paragraphs(items) -%}
+{% for text in items %}
+<p>{{ text }}</p>
+{% endfor %}
+{%- endmacro %}
+
+{% macro status_chip(status) -%}
+<span class="status-chip">{{ site.status_labels[status] }}</span>
+{%- endmacro %}
+
+{% macro page_header() %}
+<header class="page-header">
+  <div class="container">
+    <p class="eyebrow">{{ pages[slug].nav_label }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.intro }}</p>
+  </div>
+</header>
+{% endmacro %}
+
+{#- The closing call to action at the foot of a page. -#}
+{% macro closing(block) %}
+<section class="container closing" aria-labelledby="closing-heading">
+  <div class="closing-inner">
+    <div class="closing-text">
+      <h2 id="closing-heading">{{ block.heading }}</h2>
+      {{ paragraphs(block.body) }}
+    </div>
+    <div class="closing-action">{{ button(block.button) }}</div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro publication(pub) %}
+<article class="publication">
+  {% if pub.label is defined %}
+  <p class="publication-label">{{ pub.label }}</p>
+  {% endif %}
+  <h3 class="publication-title">{{ pub.title }}</h3>
+  <p class="publication-citation">{{ pub.authors }} <em>{{ pub.journal }}</em> {{ pub.details }} ({{ pub.year }}).</p>
+  <p>{{ pub.summary }}</p>
+  <div class="actions">{{ button(pub.link, "secondary") }}</div>
+  {% if pub.figures is defined %}
+  {{ figure_grid(pub.figures, "compact") }}
+  {% endif %}
+</article>
+{% endmacro %}
+
+{#-
+  A figure from the content files: { image, caption, credit? }. The image
+  links to itself, so without JavaScript a click simply opens it; site.js
+  turns that click into a full-size viewer. The caption doubles as alt text
+  because these are diagrams whose content the caption describes.
+-#}
+{% macro figure(fig) %}
+<figure class="figure">
+  <a class="figure-frame" href="{{ asset(fig.image) }}" data-lightbox>
+    <img src="{{ asset(fig.image) }}" alt="{{ fig.caption }}" loading="lazy">
+  </a>
+  <figcaption>
+    {{ fig.caption }}
+    {% if fig.credit is defined %}
+    <span class="figure-credit">{{ fig.credit }}</span>
+    {% endif %}
+  </figcaption>
+</figure>
+{% endmacro %}
+
+{#- Figures side by side, wrapping onto new rows as the page narrows. -#}
+{% macro figure_grid(figures, size="regular") %}
+<div class="figure-grid figure-grid--{{ size }}">
+  {% for fig in figures %}
+  {{ figure(fig) }}
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{#-
+  Contact actions: the center's contact form and, optionally, an email link,
+  each once configured in site.toml. Preview builds flag a missing form.
+-#}
+{% macro contact_action() %}
+{% if site.contact_form_url or site.contact_email %}
+<div class="actions">
+  {% if site.contact_form_url %}
+  {{ button({"text": site.contact_form_link_text, "to": site.contact_form_url}) }}
+  {% endif %}
+  {% if site.contact_email %}
+  {{ button({"text": site.contact_link_text, "to": "mailto:" ~ site.contact_email}, "secondary") }}
+  {% endif %}
+</div>
+{% endif %}
+{% if preview and not site.contact_form_url %}
+<div class="preview-notice">
+  <p class="preview-notice-label">Preview only</p>
+  <p>No contact form is configured, so the public site shows no form button here. Set <code>contact_form_url</code> in <code>content/site.toml</code> to the center's Google Form.</p>
+</div>
+{% endif %}
+{% endmacro %}

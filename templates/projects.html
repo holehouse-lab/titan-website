@@ -1,0 +1,22 @@
+{#- Projects: TITAN's overarching projects as cards. -#}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+<div class="container">
+  <div class="card-grid">
+    {% for project in page.projects %}
+    <article class="card" id="{{ project.anchor }}">
+      <p class="card-index">{{ "%02d"|format(loop.index) }}</p>
+      <h2 class="card-title">{{ project.title }}</h2>
+      <p class="question">{{ project.question }}</p>
+      {{ ui.paragraphs(project.body) }}
+    </article>
+    {% endfor %}
+  </div>
+</div>
+
+{{ ui.closing(page.closing) }}
+{% endblock %}

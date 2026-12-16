@@ -1,0 +1,90 @@
+{% import "macros.html" as ui with context %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.seo_title }}</title>
+  <meta name="description" content="{{ page.meta_description }}">
+  {% if not site.allow_search_indexing %}
+  <meta name="robots" content="noindex, nofollow">
+  {% endif %}
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ page.seo_title }}">
+  <meta property="og:description" content="{{ page.meta_description }}">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300..800&display=swap">
+  <link rel="icon" href="{{ asset('brand/titan-mark.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ asset('site.css') }}">
+  <script src="{{ asset('site.js') }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if preview %}
+  <p class="preview-banner">Preview build &middot; not for public release</p>
+  {% endif %}
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand" href="{{ link('home') }}"{% if slug == 'home' %} aria-current="page"{% endif %}>
+          <img class="brand-logo" src="{{ asset('brand/titan-logo.svg') }}" alt="{{ site.logo_alt }}" width="1650" height="630">
+        </a>
+        {{ ui.funder_mark() }}
+      </div>
+
+      <nav class="nav-desktop" aria-label="Main">
+        <ul class="nav-list">
+          {% for item in nav.primary %}
+          <li>{{ ui.nav_link(item) }}</li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <details class="nav-mobile" data-menu>
+        <summary>Menu</summary>
+        <nav class="nav-mobile-panel" aria-label="Main">
+          <ul class="nav-mobile-list">
+            {% for item in nav.primary %}
+            <li>{{ ui.nav_link(item) }}</li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <a class="brand brand--footer" href="{{ link('home') }}">
+            <img class="brand-logo" src="{{ asset('brand/titan-logo-inverse.svg') }}" alt="{{ site.logo_alt }}" width="1650" height="630">
+          </a>
+          <p class="footer-fullname">{{ site.full_name }}</p>
+          <p class="footer-descriptor">{{ site.descriptor }}</p>
+          <p class="footer-mission">{{ site.footer.mission }}</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            {% for footer_slug in site.footer.links %}
+            <li><a href="{{ link(footer_slug) }}">{{ pages[footer_slug].nav_label }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>{{ site.footer.support_statement }}</p>
+        <a href="{{ site.footer.program_link_url }}">{{ site.footer.program_link_text }}<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

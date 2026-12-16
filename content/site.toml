@@ -1,0 +1,119 @@
+# Site-wide identity, navigation, launch settings and footer for the TITAN
+# website. Public copy follows sections A0 and A11 of the website copy.
+
+name = "TITAN"
+full_name = "Transcription Factor Isoform Tracking and Analysis Network"
+descriptor = "An NHGRI Center of Excellence in Genomic Science"
+
+# Accessible name for the logo image in the header and footer. The logo files
+# are drawn by tools/make_logo.py into static/brand/.
+logo_alt = "TITAN"
+
+# ---------------------------------------------------------------------------
+# Launch settings. None of these values are shown as copy on the site.
+# ---------------------------------------------------------------------------
+
+# The center's Google Form for inquiries, which is the main contact route.
+# While it is empty, no form button renders on the Contact page.
+contact_form_url = ""
+contact_form_link_text = "Open the contact form"
+
+# Optional monitored center email address, shown beside the form button.
+# Leave it empty unless the center wants an email route as well.
+contact_email = ""
+contact_link_text = "Email TITAN"
+
+# Every page asks search engines not to index it until this is true, so the
+# prototype can be reviewed on GitHub Pages before the public launch.
+allow_search_indexing = false
+
+# Display labels for the availability states used in resources.toml.
+[status_labels]
+planned = "Planned"
+available = "Available"
+
+# ---------------------------------------------------------------------------
+# Funder. Shown beside the TITAN logo in the header and as a badge in the
+# homepage hero, both linking to NHGRI's list of CEGS awards. `logo` is a
+# path inside static/ for the official NHGRI/NIH artwork once the center
+# supplies it (for example "brand/nhgri-logo.svg"); while it is empty, a text
+# badge stands in.
+# ---------------------------------------------------------------------------
+
+[funder]
+short_name = "NHGRI · NIH"
+program = "Center of Excellence in Genomic Science"
+url = "https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science/CEGS-Awards"
+logo = ""
+logo_alt = "National Human Genome Research Institute, National Institutes of Health"
+
+# ---------------------------------------------------------------------------
+# Footer (A11)
+# ---------------------------------------------------------------------------
+
+[footer]
+mission = "Understanding how transcription factor isoforms shape gene regulation, cell identity and disease."
+support_statement = "TITAN is supported by the National Human Genome Research Institute of the National Institutes of Health through the Centers of Excellence in Genomic Science program."
+program_link_text = "About the NHGRI CEGS program"
+program_link_url = "https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science"
+links = ["projects", "approaches", "resources", "join", "contact"]
+
+# ---------------------------------------------------------------------------
+# Pages, in navigation order. `nav` is "primary" for a tab in the header or
+# "none" for a page reached only from other pages. Each page reads its copy
+# from content/<slug>.toml and its layout from templates/<template>.
+# ---------------------------------------------------------------------------
+
+[[pages]]
+slug = "home"
+nav_label = "Home"
+nav = "none"
+template = "home.html"
+
+[[pages]]
+slug = "news"
+nav_label = "News"
+nav = "primary"
+template = "news.html"
+
+[[pages]]
+slug = "members"
+nav_label = "Members"
+nav = "primary"
+template = "members.html"
+
+[[pages]]
+slug = "projects"
+nav_label = "Projects"
+nav = "primary"
+template = "projects.html"
+
+[[pages]]
+slug = "approaches"
+nav_label = "Approaches"
+nav = "primary"
+template = "approaches.html"
+
+[[pages]]
+slug = "resources"
+nav_label = "Resources"
+nav = "primary"
+template = "resources.html"
+
+[[pages]]
+slug = "publications"
+nav_label = "Publications"
+nav = "primary"
+template = "publications.html"
+
+[[pages]]
+slug = "join"
+nav_label = "Join us"
+nav = "primary"
+template = "standard.html"
+
+[[pages]]
+slug = "contact"
+nav_label = "Contact"
+nav = "primary"
+template = "standard.html"

@@ -1,0 +1,24 @@
+# Contact page copy (A10). Rendered with templates/standard.html.
+#
+# The section marked `show_contact_action` is where the contact form button
+# appears once `contact_form_url` is set in site.toml (and an email link, if
+# `contact_email` is set too). Until then nothing is shown there on the
+# public site.
+
+seo_title = "Contact | TITAN"
+meta_description = "Contact TITAN about research collaboration, isoform suggestions, training, opportunities and research resources."
+title = "Contact TITAN"
+intro = "Get in touch about research collaboration, isoform suggestions, training opportunities or TITAN resources."
+
+[[sections]]
+heading = "Start a conversation"
+body = [
+  "Tell us briefly about your question and the area of TITAN's work that interests you. If you are suggesting a collaboration, please include the relevant transcription factor, biological context and any supporting evidence.",
+]
+show_contact_action = true
+
+[[sections]]
+heading = "A network of research groups"
+body = [
+  "TITAN brings together investigators at Brigham and Women's Hospital and Harvard Medical School, Boston University, Cincinnati Children's Hospital Medical Center, Dana-Farber Cancer Institute, the Broad Institute and MIT, and Washington University in St. Louis.",
+]

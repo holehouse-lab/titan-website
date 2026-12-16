@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TITAN | Transcription Factor Isoform Research</title>
+  <meta name="description" content="TITAN studies how transcription factor isoforms shape gene regulation, cell identity and disease through experimental and computational genomics.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:site_name" content="TITAN">
+  <meta property="og:title" content="TITAN | Transcription Factor Isoform Research">
+  <meta property="og:description" content="TITAN studies how transcription factor isoforms shape gene regulation, cell identity and disease through experimental and computational genomics.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:opsz,wght@14..32,300..800&display=swap">
+  <link rel="icon" href="assets/brand/titan-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+<script type="module" src="assets/molecular/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="brand" href="./" aria-current="page">
+          <img class="brand-logo" src="assets/brand/titan-logo.svg" alt="TITAN" width="1650" height="630">
+        </a>
+        <a class="funder" href="https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science/CEGS-Awards">
+  <span class="funder-name">NHGRI · NIH</span>
+  <span class="funder-program">Center of Excellence in Genomic Science</span>
+</a>
+
+      </div>
+
+      <nav class="nav-desktop" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="news/">News</a></li>
+          <li><a href="members/">Members</a></li>
+          <li><a href="projects/">Projects</a></li>
+          <li><a href="approaches/">Approaches</a></li>
+          <li><a href="resources/">Resources</a></li>
+          <li><a href="publications/">Publications</a></li>
+          <li><a href="join/">Join us</a></li>
+          <li><a href="contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <details class="nav-mobile" data-menu>
+        <summary>Menu</summary>
+        <nav class="nav-mobile-panel" aria-label="Main">
+          <ul class="nav-mobile-list">
+            <li><a href="news/">News</a></li>
+            <li><a href="members/">Members</a></li>
+            <li><a href="projects/">Projects</a></li>
+            <li><a href="approaches/">Approaches</a></li>
+            <li><a href="resources/">Resources</a></li>
+            <li><a href="publications/">Publications</a></li>
+            <li><a href="join/">Join us</a></li>
+            <li><a href="contact/">Contact</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-main">
+    <div class="hero-stage">
+      <canvas id="molecular-canvas" data-models="assets/molecular/models/" aria-hidden="true"></canvas>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-text"><h1 id="hero-heading" class="hero-name">
+          <span class="hero-acronym">TITAN</span>
+          <span class="hero-expansion">
+            <span class="hero-word"><span class="hero-initial">T</span>ranscription</span>
+            <span class="hero-word">Factor</span>
+            <span class="hero-word"><span class="hero-initial">I</span>soform</span>
+            <span class="hero-word"><span class="hero-initial">T</span>racking</span>
+            <span class="hero-word">and</span>
+            <span class="hero-word"><span class="hero-initial">A</span>nalysis</span>
+            <span class="hero-word"><span class="hero-initial">N</span>etwork</span>
+          </span>
+        </h1>
+        <a class="hero-funder" href="https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science/CEGS-Awards">
+          <span class="hero-funder-name">NHGRI · NIH</span>
+          <span>Center of Excellence in Genomic Science</span>
+          <span class="hero-funder-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="hero-title">One gene can make proteins with different jobs.</p>
+        <p class="hero-body">Transcription factors help cells decide which genes to use. But a single transcription factor gene can produce several protein forms, called isoforms, with different activities. TITAN brings together experimental and computational scientists to understand how these differences shape cell identity and influence disease.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="projects/">Explore our projects<span class="btn-arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--light" href="members/">Meet the team<span class="btn-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="container hero-foot-inner">
+      <p class="hero-now" id="molecular-stage" aria-hidden="true"></p>
+      <p class="hero-caption">Built from experimental structures: the spliceosome assembling on a pre-mRNA and splicing it (PDB 6QX9, 6AHD, 5Z56, 5YZG, 6ICZ, 6ID1), then YAP entering the nucleus and joining TEAD1 to drive transcription of a target gene (RNA polymerase, PDB 9EHZ). Individual proteins are AlphaFold models. Timing is illustrative. Drag to rotate.</p>
+    </div>
+  </div>
+</section><section class="container biology" aria-labelledby="biology-heading">
+  <div class="section-head">
+    <h2 id="biology-heading">Isoforms in health and disease</h2>
+    <p>Some of the clearest evidence that protein forms of the same transcription factor do different jobs comes from human development and disease.</p>
+  </div>
+  <ol class="examples">
+    <li class="example">
+      <p class="example-gene">GATA1</p>
+      <h3 class="example-title">A shortened blood regulator in Down syndrome leukemia</h3>
+      <p>GATA1 directs the development of red blood cells and platelet-producing megakaryocytes. In children with Down syndrome who develop acute megakaryoblastic leukemia, acquired mutations stop cells from making full-length GATA1 but leave a shorter form, GATA1s, that lacks its activation domain. The same mutations appear in nearly all cases of a transient preleukemic disorder in newborns with Down syndrome.</p>
+      <p class="example-sources">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/12172547/">Wechsler et al., Nature Genetics (2002)<span aria-hidden="true"> ↗</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/12816863/">Xu et al., Blood (2003)<span aria-hidden="true"> ↗</span></a>
+      </p>
+    </li>
+    <li class="example">
+      <p class="example-gene">AR</p>
+      <h3 class="example-title">A splice isoform linked to treatment resistance in prostate cancer</h3>
+      <p>Hormone therapies for advanced prostate cancer work through the androgen receptor, a transcription factor. AR-V7, an isoform produced by alternative splicing, lacks the ligand-binding domain that enzalutamide and abiraterone target, yet stays active. In men with metastatic castration-resistant prostate cancer, detecting AR-V7 in circulating tumor cells was associated with resistance to both drugs.</p>
+      <p class="example-sources">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25184630/">Antonarakis et al., New England Journal of Medicine (2014)<span aria-hidden="true"> ↗</span></a>
+      </p>
+    </li>
+    <li class="example">
+      <p class="example-gene">WT1</p>
+      <h3 class="example-title">Three amino acids, two functions</h3>
+      <p>Alternative splicing of WT1, a transcription factor needed for kidney and gonad development, inserts or omits three amino acids (lysine, threonine and serine, or KTS) between two of its zinc fingers. The two forms have distinct roles in sex determination and kidney development. Mutations that lower the share of the +KTS form cause Frasier syndrome, which affects the kidneys and gonads.</p>
+      <p class="example-sources">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/9398852/">Barbaux et al., Nature Genetics (1997)<span aria-hidden="true"> ↗</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/11509181/">Hammes et al., Cell (2001)<span aria-hidden="true"> ↗</span></a>
+      </p>
+    </li>
+    <li class="example">
+      <p class="example-gene">FOXP1</p>
+      <h3 class="example-title">An isoform switch that supports stem cell pluripotency</h3>
+      <p>Embryonic stem cells make their own isoform of FOXP1 through an alternative splicing event that changes which DNA sequences it prefers. This isoform activates pluripotency genes such as OCT4 and NANOG, represses genes needed for differentiation and helps reprogram somatic cells into induced pluripotent stem cells.</p>
+      <p class="example-sources">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/21924763/">Gabut et al., Cell (2011)<span aria-hidden="true"> ↗</span></a>
+      </p>
+    </li>
+  </ol>
+  <div class="biology-next">
+    <h3>From single genes to thousands of isoforms</h3>
+    <div class="biology-next-body">
+      <p>Each of these examples was worked out one gene at a time. The team&#39;s pilot study compared 693 isoforms from 246 transcription factor genes side by side and found widespread variation in their molecular interactions and regulatory properties.</p>
+<p>TITAN scales this up. We will map which isoforms are made in different cell states, compare thousands of them in the lab and test whether genetic variants affect different isoforms in different ways. We start with blood cell development, aging and bone marrow disease. Myelodysplastic syndromes, a group of bone marrow disorders, often carry mutations in the splicing machinery itself, which makes them a natural place to ask how changes in isoforms relate to disease.</p>
+
+      <p class="example-sources">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/40147441/">Lambourne et al., Molecular Cell (2025)<span aria-hidden="true"> ↗</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/21909114/">Yoshida et al., Nature (2011)<span aria-hidden="true"> ↗</span></a>
+      </p>
+      <div class="actions">
+        <a class="btn btn--light" href="join/#collaborate">Bring us an isoform question<span class="btn-arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--outline-light" href="projects/">See our projects<span class="btn-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container split-list">
+  <section class="split" aria-labelledby="question-1">
+    <div class="split-head">
+      <p class="split-index">01</p>
+      <h2 id="question-1">What is TITAN?</h2>
+    </div>
+    <div class="split-body">
+      <p>TITAN is a collaborative research center focused on the many forms of human transcription factors: proteins that help control when and where genes are active. We aim to discover which isoforms are present in different cells, understand what they do and investigate how genetic variation changes their functions.</p>
+<p>TITAN integrates single-cell isoform mapping, high-throughput perturbations, artificial intelligence and measurements of isoform–genome interactions to define new regulatory circuits in health and disease.</p>
+<p>TITAN is a Center of Excellence in Genomic Science supported by the National Human Genome Research Institute, part of the National Institutes of Health.</p>
+
+    </div>
+  </section>
+  <section class="split" aria-labelledby="question-2">
+    <div class="split-head">
+      <p class="split-index">02</p>
+      <h2 id="question-2">Why study different forms of the same protein?</h2>
+    </div>
+    <div class="split-body">
+      <p>A gene can be read and its RNA processed in different ways, producing related proteins with different sequences. These protein isoforms can recognize different DNA sequences, interact with different partners or act in different parts of a cell. Some may even have opposing effects.</p>
+<p>Understanding a gene therefore requires understanding the protein forms it produces. TITAN will study these differences systematically to reveal a layer of gene regulation that is often missed when a gene is treated as a single unit.</p>
+
+    </div>
+  </section>
+  <section class="split" aria-labelledby="question-3">
+    <div class="split-head">
+      <p class="split-index">03</p>
+      <h2 id="question-3">How will TITAN connect molecules to cell behavior?</h2>
+    </div>
+    <div class="split-body">
+      <p>We will combine maps of isoform expression with experiments that compare how isoforms work. These studies will examine DNA binding, protein interactions, gene activation and repression, and the location and behavior of proteins inside cells.</p>
+<p>By changing the levels of individual isoforms and measuring the resulting effects, we aim to understand how molecular differences influence cell growth, differentiation and identity. Computational models will help explain those differences and guide experiments.</p>
+
+    </div>
+  </section>
+  <section class="split" aria-labelledby="question-4">
+    <div class="split-head">
+      <p class="split-index">04</p>
+      <h2 id="question-4">Why start with blood cell development?</h2>
+    </div>
+    <div class="split-body">
+      <p>Blood stem and progenitor cells continually generate the different cells of the blood and immune system. This makes blood cell development a useful setting for studying how cells acquire and maintain their identities.</p>
+<p>TITAN will use this system to investigate isoforms across differentiation, aging and bone marrow disease, while drawing on data from other human tissues. Our goal is to develop approaches that researchers can extend to other cell types and gene families.</p>
+
+    </div>
+  </section>
+  <section class="split" aria-labelledby="question-5">
+    <div class="split-head">
+      <p class="split-index">05</p>
+      <h2 id="question-5">How could this help us understand human disease?</h2>
+    </div>
+    <div class="split-body">
+      <p>Transcription factors influence development, tissue function and responses to the environment. Changes in their activity can contribute to disease, but the role of individual isoforms is often unclear.</p>
+<p>TITAN will investigate whether genetic variants affect different isoforms in different ways, and whether those effects depend on the cell in which an isoform is present. This work could improve our understanding of disease mechanisms and help identify directions for future therapeutic research.</p>
+
+    </div>
+  </section>
+  <section class="split" aria-labelledby="question-6">
+    <div class="split-head">
+      <p class="split-index">06</p>
+      <h2 id="question-6">What will TITAN share?</h2>
+    </div>
+    <div class="split-body">
+      <p>We plan to share datasets, experimental methods, computational tools and collections of DNA clones that enable researchers to study individual isoforms. We are also planning IsoChat, an AI-assisted interface for exploring TITAN data and generating research hypotheses.</p>
+<p>As these resources become available, this website will connect researchers to them and to the documentation needed to use them.</p>
+
+      <div class="actions"><a class="btn btn--primary" href="resources/">See planned resources<span class="btn-arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+</div>
+
+<div class="container invites">
+  <section class="invite invite--blue" aria-labelledby="invite-1">
+    <p class="eyebrow">Work with TITAN</p>
+    <h2 id="invite-1">Bring an isoform question to the conversation.</h2>
+    <p class="invite-body">We welcome researchers interested in transcription factors, gene regulation, protein function and genetic variation. We are especially interested in collaborations that connect biological questions with complementary experiments, datasets or computational approaches.</p>
+    <div class="actions"><a class="btn btn--light" href="join/#collaborate">Explore collaboration<span class="btn-arrow" aria-hidden="true">→</span></a></div>
+  </section>
+  <section class="invite invite--yellow" aria-labelledby="invite-2">
+    <p class="eyebrow">Learn with TITAN</p>
+    <h2 id="invite-2">Training across experimental and computational genomics.</h2>
+    <p class="invite-body">Education is part of our research mission. We are planning research training, cross-laboratory mentoring and scientific events to help more researchers bring isoform-level questions into their work.</p>
+    <div class="actions"><a class="btn btn--dark" href="join/#training">Training and seminars<span class="btn-arrow" aria-hidden="true">→</span></a></div>
+  </section>
+</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-identity">
+          <a class="brand brand--footer" href="./">
+            <img class="brand-logo" src="assets/brand/titan-logo-inverse.svg" alt="TITAN" width="1650" height="630">
+          </a>
+          <p class="footer-fullname">Transcription Factor Isoform Tracking and Analysis Network</p>
+          <p class="footer-descriptor">An NHGRI Center of Excellence in Genomic Science</p>
+          <p class="footer-mission">Understanding how transcription factor isoforms shape gene regulation, cell identity and disease.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <ul>
+            <li><a href="projects/">Projects</a></li>
+            <li><a href="approaches/">Approaches</a></li>
+            <li><a href="resources/">Resources</a></li>
+            <li><a href="join/">Join us</a></li>
+            <li><a href="contact/">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>TITAN is supported by the National Human Genome Research Institute of the National Institutes of Health through the Centers of Excellence in Genomic Science program.</p>
+        <a href="https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science">About the NHGRI CEGS program<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

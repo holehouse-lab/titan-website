@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{#-
+  The molecular animation (static/molecular/) is an ES module. It draws into
+  #molecular-canvas, reads its structures from the folder in data-models and
+  writes the current stage name into #molecular-stage.
+-#}
+{% block head %}
+<script type="module" src="{{ asset('molecular/main.js') }}"></script>
+{% endblock %}
+
+{% block main %}
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-main">
+    <div class="hero-stage">
+      <canvas id="molecular-canvas" data-models="{{ root }}assets/molecular/models/" aria-hidden="true"></canvas>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        {#- The name in large type, then what it stands for with the initials picked out. -#}
+        <h1 id="hero-heading" class="hero-name">
+          <span class="hero-acronym">{{ site.name }}</span>
+          <span class="hero-expansion">
+            {% for item in page.hero.expansion %}
+            {% if item.initial is defined and item.initial %}
+            <span class="hero-word"><span class="hero-initial">{{ item.word[0] }}</span>{{ item.word[1:] }}</span>
+            {% else %}
+            <span class="hero-word">{{ item.word }}</span>
+            {% endif %}
+            {% endfor %}
+          </span>
+        </h1>
+        <a class="hero-funder" href="{{ site.funder.url }}">
+          <span class="hero-funder-name">{{ site.funder.short_name }}</span>
+          <span>{{ site.funder.program }}</span>
+          <span class="hero-funder-arrow" aria-hidden="true">↗</span>
+        </a>
+        <p class="hero-title">{{ page.hero.headline }}</p>
+        <p class="hero-body">{{ page.hero.body }}</p>
+        <div class="actions">
+          {{ ui.button(page.hero.primary_button) }}
+          {{ ui.button(page.hero.secondary_button, "light") }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <div class="container hero-foot-inner">
+      <p class="hero-now" id="molecular-stage" aria-hidden="true"></p>
+      <p class="hero-caption">{{ page.animation.caption }}</p>
+    </div>
+  </div>
+</section>
+
+{#- Established examples of isoforms in health and disease, then how TITAN builds on them. -#}
+<section class="container biology" aria-labelledby="biology-heading">
+  <div class="section-head">
+    <h2 id="biology-heading">{{ page.biology.heading }}</h2>
+    <p>{{ page.biology.lead }}</p>
+  </div>
+  <ol class="examples">
+    {% for example in page.biology.examples %}
+    <li class="example">
+      <p class="example-gene">{{ example.gene }}</p>
+      <h3 class="example-title">{{ example.title }}</h3>
+      <p>{{ example.body }}</p>
+      <p class="example-sources">
+        {% for source in example.sources %}
+        <a href="{{ source.to }}">{{ source.text }}<span aria-hidden="true"> ↗</span></a>
+        {% endfor %}
+      </p>
+    </li>
+    {% endfor %}
+  </ol>
+  <div class="biology-next">
+    <h3>{{ page.biology.next.heading }}</h3>
+    <div class="biology-next-body">
+      {{ ui.paragraphs(page.biology.next.body) }}
+      <p class="example-sources">
+        {% for source in page.biology.next.sources %}
+        <a href="{{ source.to }}">{{ source.text }}<span aria-hidden="true"> ↗</span></a>
+        {% endfor %}
+      </p>
+      <div class="actions">
+        {{ ui.button(page.biology.next.primary_button, "light") }}
+        {{ ui.button(page.biology.next.secondary_button, "outline-light") }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container split-list">
+  {% for item in page.questions %}
+  <section class="split" aria-labelledby="question-{{ loop.index }}">
+    <div class="split-head">
+      <p class="split-index">{{ "%02d"|format(loop.index) }}</p>
+      <h2 id="question-{{ loop.index }}">{{ item.heading }}</h2>
+    </div>
+    <div class="split-body">
+      {{ ui.paragraphs(item.body) }}
+      {% if item.button is defined %}
+      <div class="actions">{{ ui.button(item.button) }}</div>
+      {% endif %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+<div class="container invites">
+  {% for invite in page.invitations %}
+  <section class="invite invite--{{ loop.cycle('blue', 'yellow') }}" aria-labelledby="invite-{{ loop.index }}">
+    <p class="eyebrow">{{ invite.label }}</p>
+    <h2 id="invite-{{ loop.index }}">{{ invite.heading }}</h2>
+    <p class="invite-body">{{ invite.body }}</p>
+    <div class="actions">{{ ui.button(invite.button, loop.cycle('light', 'dark')) }}</div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

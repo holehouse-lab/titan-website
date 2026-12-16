@@ -1,0 +1,59 @@
+{#-
+  Members: one profile per investigator (portrait, name and affiliation on
+  the left; focus and profile on the right), then how the labs work together
+  (with an optional `figure` in [coordination]).
+-#}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+{% for group in page.groups %}
+<section class="container group" aria-labelledby="group-{{ loop.index }}">
+  <h2 id="group-{{ loop.index }}" class="group-title">{{ group.heading }}</h2>
+  {% for person in group.people %}
+  <article class="profile" id="{{ person.anchor }}">
+    <div class="profile-id">
+      <figure class="profile-photo">
+        <img src="{{ asset(person.photo) }}" alt="Portrait of {{ person.name }}" loading="lazy">
+        <figcaption>Photo: <a href="{{ person.photo_credit.to }}">{{ person.photo_credit.text }}</a></figcaption>
+      </figure>
+      <div class="profile-name">
+        <p class="person-role">{{ person.role }}</p>
+        <h3 class="person-name">{{ person.name }}</h3>
+        <p class="person-institution">
+          {% for institution in person.institutions %}
+          <span>{{ institution }}</span>
+          {% endfor %}
+          <span class="person-location">{{ person.location }}</span>
+        </p>
+      </div>
+    </div>
+    <div class="profile-body">
+      <p class="person-focus">{{ person.focus }}</p>
+      {{ ui.paragraphs(person.profile) }}
+      {{ ui.item_links(person, new_tab=true) }}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endfor %}
+
+<section class="container coordination" aria-labelledby="coordination-heading">
+  <div class="split">
+    <div class="split-head">
+      <h2 id="coordination-heading">{{ page.coordination.heading }}</h2>
+      <p class="coordination-lead">{{ page.coordination.lead }}</p>
+    </div>
+    <div class="split-body">
+      {{ ui.paragraphs(page.coordination.body) }}
+      {% if page.coordination.figure is defined %}
+      {{ ui.figure(page.coordination.figure) }}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{{ ui.closing(page.closing) }}
+{% endblock %}

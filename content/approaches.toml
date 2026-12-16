@@ -1,0 +1,60 @@
+# Tools and approaches page. Approach text comes from the TITAN offline
+# prototype site ("Center Tools and Approaches"). The page itself shows no
+# images.
+
+seo_title = "Tools and Approaches | TITAN"
+meta_description = "How TITAN studies transcription factor isoforms: long-read isoform profiling, shared clone collections, pooled perturbations, imaging, interaction mapping, variant testing and IsoChat."
+title = "Tools and approaches"
+intro = "TITAN's six laboratories study a shared set of transcription factor isoforms with complementary methods, from finding which isoforms cells make to measuring what each one does."
+
+[[approaches]]
+anchor = "isoform-profiling"
+title = "Isoform profiling"
+body = "Single-cell long-read RNA-Seq on healthy and myelodysplastic hematopoiesis. The center will map full-length transcription factor isoforms across bone marrow cell states and integrate these profiles with gene expression and chromatin accessibility."
+
+[[approaches]]
+anchor = "clone-library"
+title = "Isoform cloning and shared reagents"
+body = "Build a sequence-verified collection of full-length transcription factor coding isoforms. The same clones can be used for DNA binding, protein interactions, cellular imaging, and perturbation screens."
+
+[[approaches]]
+anchor = "cell-perturbations"
+title = "Pooled isoform perturbation and single-cell readouts"
+body = "Use isoform-selective knockdown and overexpression to test effects on cell fitness and differentiation. Readouts include single-cell RNA-Seq, multiome RNA and ATAC profiling, and CUT&RUN to map genomic occupancy."
+
+[[approaches]]
+anchor = "optical-screens"
+title = "Optical pooled screening"
+body = "Link microscopy images to perturbation barcodes by in situ sequencing. Cell Painting measures morphological effects, and complementary imaging assays compare isoform localization, stability, and condensate formation."
+
+[[approaches]]
+anchor = "dna-binding"
+title = "Protein–DNA interaction mapping"
+body = "Use enhanced yeast one-hybrid assays to identify which regulatory DNA elements each isoform binds. PADIT-Seq profiles sequence preferences in vitro, and protein-binding microarrays provide complementary measurements."
+
+[[approaches]]
+anchor = "protein-interactions"
+title = "Protein–protein interaction mapping"
+body = "Compare protein partners across isoforms using binary interaction screens, including pooled comparative yeast two-hybrid assays, with follow-up tests in mammalian cells."
+
+[[approaches]]
+anchor = "transcriptional-activity"
+title = "Transcriptional activation and repression"
+body = "Use barcoded mammalian reporter assays to compare how isoforms affect transcription. Compare reporter activity with DNA-binding profiles to identify isoforms that retain one activity while losing another."
+
+[[approaches]]
+anchor = "variants-and-structure"
+title = "Genetic variant testing and structural modeling"
+body = "Test how coding and noncoding variants change isoform-specific binding and activity. Use structural predictions and models of intrinsically disordered regions to help explain differences observed in the assays."
+
+[[approaches]]
+anchor = "isochat"
+title = "IsoChat"
+body = "The planned TITAN research portal will use AI to query, analyze, and visualize isoform expression, molecular interactions, imaging data, and genetic variants. It will connect datasets and knowledge graphs for exploration across the center's assays."
+
+[closing]
+heading = "Have a complementary method?"
+body = [
+  "We welcome conversations about assays, datasets and computational approaches that could extend this work.",
+]
+button = { text = "Collaborate with TITAN", to = "join#collaborate" }

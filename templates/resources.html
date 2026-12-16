@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+<div class="container">
+  <p class="notice">{{ page.launch_status }}</p>
+
+  <div class="card-grid">
+    {% for resource in page.resources %}
+    <article class="card">
+      {{ ui.status_chip(resource.status) }}
+      <h2 class="card-title">{{ resource.name }}</h2>
+      {{ ui.paragraphs(resource.body) }}
+      {{ ui.item_links(resource) }}
+    </article>
+    {% endfor %}
+  </div>
+
+  {#- IsoChat is described, never simulated: no chat box, sample answers or open button. -#}
+  <article class="feature" id="isochat">
+    <div class="feature-head">
+      {{ ui.status_chip(page.isochat.status) }}
+      <h2>{{ page.isochat.name }}</h2>
+      <p class="feature-tagline">{{ page.isochat.heading }}</p>
+    </div>
+    <div class="feature-body">
+      {{ ui.paragraphs(page.isochat.body) }}
+      <p class="feature-note">{{ page.isochat.availability }}</p>
+      {{ ui.item_links(page.isochat, "light") }}
+    </div>
+  </article>
+</div>
+
+{{ ui.closing(page.closing) }}
+{% endblock %}

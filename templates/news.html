@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+<div class="container split-list">
+  <section class="split" aria-labelledby="updates-heading">
+    <div class="split-head">
+      <h2 id="updates-heading">{{ page.updates.heading }}</h2>
+    </div>
+    <div class="split-body">
+      {% if page.updates.entries %}
+      <ul class="news-list">
+        {% for item in page.updates.entries %}
+        <li class="news-item">
+          <p class="news-date">{{ item.date }}</p>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          {% if item.link is defined %}
+          <div class="actions">{{ ui.button(item.link, "secondary") }}</div>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty-state">{{ page.updates.empty_message }}</p>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

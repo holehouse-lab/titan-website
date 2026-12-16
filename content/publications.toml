@@ -1,0 +1,61 @@
+# Publications page copy (from A5).
+#
+# The center's own publications and earlier foundational work by team members
+# are separate collections, and the foundational study must never be presented
+# as a TITAN output. A collection with no entries renders nothing.
+#
+# To add a TITAN publication, delete the `entries = []` line under [center]
+# and add blocks with the same fields as the foundational study below:
+#   [[center.entries]]
+#   title = "..."
+#   authors = "..."
+#   journal = "..."
+#   details = "volume, pages"
+#   year = 2027
+#   summary = "..."
+#   link = { text = "Read the study", to = "https://..." }
+# (`label` is optional.)
+
+seo_title = "Publications | TITAN"
+meta_description = "Explore TITAN publications and foundational work by members of the team."
+title = "Research publications"
+intro = "TITAN publications will be added as the work progresses. The study below is earlier work by members of the team that helped motivate the center's research program."
+
+[center]
+heading = "TITAN publications"
+entries = []
+
+[foundational]
+heading = "Foundational work"
+
+[[foundational.entries]]
+label = "Foundational team research"
+title = "Widespread variation in molecular interactions and regulatory properties among transcription factor isoforms"
+authors = "Lambourne et al."
+journal = "Molecular Cell"
+details = "85, 1445–1466.e13"
+year = 2025
+summary = "This study compared the molecular activities of 693 isoforms from 246 transcription factor genes and found widespread differences between protein forms produced by the same gene. It provides a foundation for TITAN's broader effort to connect isoform diversity with molecular function, cellular behavior and genetic variation."
+link = { text = "Read the study", to = "https://pubmed.ncbi.nlm.nih.gov/40147441/" }
+
+# Figures from the study, shown as a strip under it (from the prototype
+# site's figure browser). Selecting one opens it full size.
+[[foundational.entries.figures]]
+image = "images/figures/isoforms.webp"
+caption = "Reference and alternative transcription factor isoforms illustrated with distinct regulatory connections."
+
+[[foundational.entries.figures]]
+image = "images/figures/interaction-assays.webp"
+caption = "Assays for DNA binding, protein partners and transcriptional activation."
+
+[[foundational.entries.figures]]
+image = "images/figures/creb1-domain-binding.webp"
+caption = "The alternative CREB1 isoform retains transcriptional activation in the reporter assay and loses all four DNA interactions shown. Filled squares indicate detected binding. The structures are predictions."
+
+[[foundational.entries.figures]]
+image = "images/figures/thyroid-receptors.webp"
+caption = "Four structural models comparing THRA and THRB isoforms."
+
+[[foundational.entries.figures]]
+image = "images/figures/hey1.webp"
+caption = "Two orientations of the HEY1 structural model near the DNA-binding domain."

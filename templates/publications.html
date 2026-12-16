@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+{#-
+  Center outputs and foundational team work are kept as separate
+  collections, each with its own heading. Empty collections render nothing.
+-#}
+<div class="container split-list">
+  {% for collection in [page.center, page.foundational] %}
+  {% if collection.entries %}
+  <section class="split" aria-labelledby="collection-{{ loop.index }}">
+    <div class="split-head">
+      <h2 id="collection-{{ loop.index }}">{{ collection.heading }}</h2>
+    </div>
+    <div class="split-body">
+      {% for pub in collection.entries %}
+      {{ ui.publication(pub) }}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

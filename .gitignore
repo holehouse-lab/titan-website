@@ -1,0 +1,14 @@
+# Private review build and its shareable copies; never publish.
+_preview/
+TITAN-website-preview.zip
+TITAN-website-preview.html
+
+# Internal copy and build brief. Part B is private guidance that must not be
+# public, and a public repository would expose it.
+TITAN_website_copy_and_agent_handoff.md
+
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store

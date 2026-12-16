@@ -1,0 +1,37 @@
+{#-
+  Tools and approaches: an index of the approaches, then one section per
+  approach. Each section's id is the approach's anchor, so the homepage tiles
+  can link straight to it.
+-#}
+{% extends "base.html" %}
+{% import "macros.html" as ui with context %}
+
+{% block main %}
+{{ ui.page_header() }}
+
+<div class="container">
+  <nav class="approach-index" aria-label="Approaches on this page">
+    <ol>
+      {% for approach in page.approaches %}
+      <li><a href="#{{ approach.anchor }}"><span class="approach-index-number">{{ "%02d"|format(loop.index) }}</span>{{ approach.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+
+  {% for approach in page.approaches %}
+  <section class="approach" id="{{ approach.anchor }}" aria-labelledby="{{ approach.anchor }}-heading">
+    <div class="split">
+      <div class="split-head">
+        <p class="split-index">{{ "%02d"|format(loop.index) }}</p>
+        <h2 id="{{ approach.anchor }}-heading">{{ approach.title }}</h2>
+      </div>
+      <div class="split-body">
+        <p>{{ approach.body }}</p>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+
+{{ ui.closing(page.closing) }}
+{% endblock %}
