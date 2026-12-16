@@ -20,12 +20,7 @@ body = "Build a sequence-verified collection of full-length transcription factor
 [[approaches]]
 anchor = "cell-perturbations"
 title = "Pooled isoform perturbation and single-cell readouts"
-body = "Use isoform-selective knockdown and overexpression to test effects on cell fitness and differentiation. Readouts include single-cell RNA-Seq, multiome RNA and ATAC profiling, and CUT&RUN to map genomic occupancy."
-
-[[approaches]]
-anchor = "optical-screens"
-title = "Optical pooled screening"
-body = "Link microscopy images to perturbation barcodes by in situ sequencing. Cell Painting measures morphological effects, and complementary imaging assays compare isoform localization, stability, and condensate formation."
+body = "Use isoform-selective knockdown and overexpression to test effects on cell fitness and differentiation. Readouts include single-cell RNA-Seq, multiome RNA and ATAC profiling, and CUT&RUN to map genomic occupancy. Optical pooled screening links microscopy images to perturbation barcodes by in situ sequencing: Cell Painting measures morphological effects, and complementary imaging assays compare isoform localization, stability, and condensate formation."
 
 [[approaches]]
 anchor = "dna-binding"

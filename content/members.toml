@@ -91,11 +91,13 @@ institutions = ["Broad Institute", "Massachusetts Institute of Technology"]
 location = "Cambridge, Massachusetts"
 focus = "Optical pooled screening"
 profile = [
-  "Paul Blainey develops technologies for single-cell and functional genomics. His group contributes long-read isoform sequencing and uses microscopy to compare where transcription factor isoforms localize within cells, how stable they are and whether they form condensates. Optical pooled screening connects an image of an individual cell to its perturbation.",
-  "The lab works with the Bulyk group to image pooled isoform knockdown screens, and its measurements help the Holehouse group test how differences in protein sequence relate to cellular behavior.",
+  "Paul Blainey develops technologies for single-cell and functional genomics. His group contributes long-read isoform sequencing and optical pooled screening, which connects an image of an individual cell to its perturbation.",
+  "The lab images pooled libraries of cloned isoform sequences (ORFs) to measure their localization, stability and condensate formation, and works with the Bulyk group to extend optical screening to isoform knockdown. Its measurements help the Holehouse group test how differences in protein sequence relate to cellular behavior.",
 ]
+# Supplied by the center in December 2026; the photo's embedded copyright
+# names the photographer and the Broad Institute.
 photo = "images/people/blainey.webp"
-photo_credit = { text = "Broad Institute", to = "https://www.broadinstitute.org/bios/paul-blainey" }
+photo_credit = { text = "Maria Nemchuk, Broad Institute", to = "https://www.broadinstitute.org/bios/paul-blainey" }
 links = [{ text = "Blainey Lab website", to = "https://blainey.mit.edu/" }]
 
 [[groups.people]]
@@ -118,7 +120,7 @@ links = [{ text = "Holehouse Lab website", to = "https://www.holehouselab.com/" 
 heading = "How the labs work together"
 lead = "Six laboratories in Boston, Cambridge, Cincinnati and St. Louis study how transcription factor isoforms change gene regulation."
 body = [
-  "The Salomonis lab identifies candidate isoforms from single-cell measurements. The Vidal lab clones them so teams can test the same isoforms for DNA binding, protein interactions and effects on cells. The Holehouse lab compares those results with predictions about disordered protein regions.",
+  "The Salomonis lab identifies candidate isoforms from single-cell measurements. The Vidal lab clones them so teams can test the same isoforms for DNA binding, protein interactions and effects on cells. The Blainey lab develops technologies to characterize isoform activities in molecules and cells, generating large high-content datasets that are integrated with other TITAN data. The Holehouse lab compares those results with predictions about disordered protein regions.",
   "Martha Bulyk oversees scientific coordination. Juan Fuxman Bass coordinates experimental assays and shared reagents. Nathan Salomonis coordinates computational analysis and data sharing.",
 ]
 
