@@ -7,7 +7,7 @@
 # Resources without `links` render no access buttons.
 
 seo_title = "Research Resources | TITAN"
-meta_description = "Learn about TITAN's planned isoform maps, functional datasets, clone collection, methods and IsoChat research interface."
+meta_description = "Learn about TITAN's planned isoform maps, functional datasets, clone collection, methods and the IsoChat agentic interface."
 title = "Resources for isoform research"
 intro = "TITAN is developing resources to help researchers investigate transcription factor isoforms and their roles in gene regulation. This page will provide access to released data, methods and tools as they become available."
 launch_status = "TFisoDB, from the team's pilot study, is available now. The other resources below are planned TITAN outputs; access links will be added as each one is released."
@@ -50,16 +50,14 @@ body = [
   "Experimental protocols, computational workflows and training materials for studying isoform expression, function and genetic variation. Documentation will help researchers understand the methods and apply them to their own questions.",
 ]
 
-# IsoChat is a future platform. It is described here, never simulated.
-[isochat]
+# IsoChat is a future platform: describe it, never simulate it (no chat box,
+# sample answers or open button). Add `links` only once it is released.
+[[resources]]
 name = "IsoChat"
 status = "planned"
-heading = "A future interface for exploring isoform biology."
 body = [
-  "IsoChat is a planned AI-assisted research interface that will connect TITAN datasets with tools for analysis and visualization. We aim to help researchers explore expression patterns, molecular interactions, cellular measurements and evidence about genetic variants through a shared interface.",
-  "The goal is to make complex data easier to investigate and to support the development of testable hypotheses.",
+  "An agentic interface to interrogate isoform functional interactions, regulation, targets, disease/cell specificity, and associated literature.",
 ]
-availability = "IsoChat is not yet available through this website. Access information and documentation will be posted here when it is released."
 
 [closing]
 heading = "Sharing our work"

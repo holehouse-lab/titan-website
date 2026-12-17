@@ -47,7 +47,7 @@ authors = "Lambourne et al."
 journal = "Molecular Cell"
 details = "85, 1445–1466.e13"
 year = 2025
-summary = "This study compared the molecular activities of 693 isoforms from 246 transcription factor genes and found widespread differences between protein forms produced by the same gene. It provides a foundation for TITAN's broader effort to connect isoform diversity with molecular function, cellular behavior and genetic variation."
+summary = "This study compared the molecular activities of 693 isoforms from 246 transcription factor genes and found widespread differences between proteoforms (distinct molecular forms of a protein) produced by the same gene. It provides a foundation for TITAN's broader effort to connect isoform diversity with molecular function, cellular behavior and genetic variation."
 link = { text = "Read the study", to = "https://pubmed.ncbi.nlm.nih.gov/40147441/" }
 
 # Figures from the study, shown as a strip under it (from the prototype
@@ -70,4 +70,4 @@ caption = "Four structural models comparing THRA and THRB isoforms."
 
 [[foundational.entries.figures]]
 image = "images/figures/hey1.webp"
-caption = "Two orientations of the HEY1 structural model near the DNA-binding domain."
+caption = "Two orientations of the HEY1 structural model near the DNA binding domain."

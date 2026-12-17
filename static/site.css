@@ -570,12 +570,17 @@ code {
   line-height: 1;
 }
 
+/* The logo's TITAN letters (static/brand/titan-wordmark-inverse.svg), sized
+   to fill most of the hero's text column. */
 .hero-acronym {
   display: block;
-  font-size: clamp(4.5rem, 12vw, 10rem);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.055em;
+}
+
+.hero-acronym img {
+  display: block;
+  width: clamp(16rem, 27vw, 25rem);
+  max-width: 100%;
+  height: auto;
 }
 
 .hero-expansion {
@@ -1669,26 +1674,35 @@ html.lightbox-open {
   color: rgba(255, 255, 255, 0.78);
 }
 
-.footer-nav {
-  justify-self: end;
-}
-
-.footer-nav ul {
+/* The center's email addresses, each under a small label. */
+.footer-contact {
   display: grid;
-  gap: 2px;
-  list-style: none;
+  gap: 20px;
+  align-content: start;
+  justify-self: end;
+  margin: 0;
 }
 
-.footer-nav a {
-  display: inline-block;
-  padding: 6px 0;
-  font-size: 1.125rem;
+.footer-contact dt {
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footer-contact dd {
+  margin: 4px 0 0;
+}
+
+.footer-contact a {
+  font-size: 1.0625rem;
   font-weight: 600;
-  text-decoration: none;
+  text-underline-offset: 4px;
   transition: color 0.15s ease;
 }
 
-.footer-nav a:hover {
+.footer-contact a:hover {
   color: var(--yellow);
 }
 
@@ -1723,7 +1737,7 @@ html.lightbox-open {
     grid-template-columns: 1fr;
   }
 
-  .footer-nav {
+  .footer-contact {
     justify-self: start;
   }
 }

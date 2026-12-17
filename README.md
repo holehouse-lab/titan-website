@@ -6,7 +6,7 @@ Static website for TITAN, the Transcription Factor Isoform Tracking and Analysis
 
 | Path | What it holds |
 | --- | --- |
-| `content/site.toml` | Site name, header tabs, funder mark, footer, launch settings (contact form, search indexing) and resource status labels. |
+| `content/site.toml` | Site name, header tabs, funder mark, footer, the center's email addresses, launch settings (contact form, search indexing) and resource status labels. |
 | `content/<page>.toml` | All public copy for one page: `home`, `news`, `members`, `projects` (the four overarching projects), `approaches`, `resources`, `publications`, `join` (positions, collaboration and training) and `contact`. Images are named by their path under `static/`. |
 | `templates/` | Jinja2 page layouts. `standard.html` is shared by Join us and Contact. |
 | `static/` | Everything copied to `docs/assets/` on build: `site.css`, `site.js`, the logo (`brand/`), photos and figures (`images/`) and the homepage animation (`molecular/`). |
@@ -75,7 +75,7 @@ All links are relative, so the site works both at `https://<user>.github.io/<rep
 
 The build prints a reminder for the first three items while they are unresolved.
 
-- **Contact.** Set `contact_form_url` in `content/site.toml` to the center's Google Form. Until then the Contact page shows no contact action, and buttons that point to Contact lead to a page without one. `contact_email` is optional and adds an email button beside the form.
+- **Contact.** The general (`contact_email`), jobs (`jobs_email`) and website (`webmaster_email`) addresses in `content/site.toml` are listed in every page's footer, and the general address is also a button on the Contact page. The Join us page links to the jobs address from `content/join.toml`, so change it there too. Check that each address is set up and forwards to the right people before launch. A Google Form is optional: set `contact_form_url` to add a form button beside the email one.
 - **Funder logo.** Put the official NHGRI/NIH logo file in `static/brand/` and set `logo` under `[funder]` in `content/site.toml` (for example `logo = "brand/nhgri-logo.svg"`). Until then a text badge reading "NHGRI · NIH" stands in. Check with the NHGRI program officer that the center may use the logo. The header mark and the homepage badge link to NHGRI's CEGS awards list (`url` under `[funder]`).
 - **Search indexing.** Set `allow_search_indexing = true` in `content/site.toml`. Until then every page carries `noindex, nofollow`.
 - **People.** Confirm names, roles and affiliations in `content/members.toml`. Add verified lab or profile links with a `links` array on each person.

@@ -1,9 +1,8 @@
 # Contact page copy (A10). Rendered with templates/standard.html.
 #
-# The section marked `show_contact_action` is where the contact form button
-# appears once `contact_form_url` is set in site.toml (and an email link, if
-# `contact_email` is set too). Until then nothing is shown there on the
-# public site.
+# The section marked `show_contact_action` shows a button for the general
+# address (`contact_email` in site.toml), plus a contact form button once
+# `contact_form_url` is set there.
 
 seo_title = "Contact | TITAN"
 meta_description = "Contact TITAN about research collaboration, isoform suggestions, training, opportunities and research resources."

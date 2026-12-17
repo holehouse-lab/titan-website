@@ -72,13 +72,20 @@
           <p class="footer-descriptor">{{ site.descriptor }}</p>
           <p class="footer-mission">{{ site.footer.mission }}</p>
         </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <ul>
-            {% for footer_slug in site.footer.links %}
-            <li><a href="{{ link(footer_slug) }}">{{ pages[footer_slug].nav_label }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
+        <dl class="footer-contact">
+          <div>
+            <dt>General inquiries</dt>
+            <dd><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></dd>
+          </div>
+          <div>
+            <dt>Jobs and positions</dt>
+            <dd><a href="mailto:{{ site.jobs_email }}">{{ site.jobs_email }}</a></dd>
+          </div>
+          <div>
+            <dt>About this website</dt>
+            <dd><a href="mailto:{{ site.webmaster_email }}">{{ site.webmaster_email }}</a></dd>
+          </div>
+        </dl>
       </div>
       <div class="footer-bottom">
         <p>{{ site.footer.support_statement }}</p>

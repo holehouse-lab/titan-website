@@ -1,7 +1,8 @@
 {#-
   Members: one profile per investigator (portrait, name and affiliation on
-  the left; focus and profile on the right), then how the labs work together
-  (with an optional `figure` in [coordination]).
+  the left; focus and profile on the right), then, if members.toml has a
+  [coordination] block (heading, lead, body and an optional figure), a
+  section on how the labs work together.
 -#}
 {% extends "base.html" %}
 {% import "macros.html" as ui with context %}
@@ -40,6 +41,7 @@
 </section>
 {% endfor %}
 
+{% if page.coordination is defined %}
 <section class="container coordination" aria-labelledby="coordination-heading">
   <div class="split">
     <div class="split-head">
@@ -54,6 +56,7 @@
     </div>
   </div>
 </section>
+{% endif %}
 
 {{ ui.closing(page.closing) }}
 {% endblock %}

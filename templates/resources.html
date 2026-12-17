@@ -18,7 +18,12 @@
     {% endfor %}
   </div>
 
-  {#- IsoChat is described, never simulated: no chat box, sample answers or open button. -#}
+  {#-
+    Optional feature panel, shown only when resources.toml has an [isochat]
+    block. IsoChat is described, never simulated: no chat box, sample answers
+    or open button.
+  -#}
+  {% if page.isochat is defined %}
   <article class="feature" id="isochat">
     <div class="feature-head">
       {{ ui.status_chip(page.isochat.status) }}
@@ -31,6 +36,7 @@
       {{ ui.item_links(page.isochat, "light") }}
     </div>
   </article>
+  {% endif %}
 </div>
 
 {{ ui.closing(page.closing) }}

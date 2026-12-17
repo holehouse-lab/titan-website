@@ -15,6 +15,9 @@ Run ``python tools/make_logo.py`` after changing a colour. It writes:
 
 - ``static/brand/titan-logo.svg``: full lockup for light backgrounds.
 - ``static/brand/titan-logo-inverse.svg``: full lockup for dark backgrounds.
+- ``static/brand/titan-wordmark-inverse.svg``: the TITAN letters alone, for
+  dark backgrounds. The homepage hero uses it as its title so the large
+  TITAN there matches the logo in the header.
 - ``static/brand/titan-mark.svg``: the interaction-network glyph alone on a
   white rounded tile, used as the favicon. The tile keeps the ink node
   visible on dark browser tab bars.
@@ -56,6 +59,9 @@ INVERSE_PALETTE = {
 # away the PNG's empty margins.
 VIEW_BOX = "255 45 1650 630"
 STROKE_PX = 12
+
+# Tight box around the TITAN letters (x 357-1818, y 437-667 in the wordmark paths).
+WORDMARK_VIEW_BOX = "357 437 1461 230"
 
 # Square favicon tile centred on the network glyph (x 1523-1892, y 53-384).
 MARK_TILE = (1497, 8, 420)  # left x, top y, side length
@@ -258,7 +264,7 @@ def svg_document(view_box: str, title: str, body: str) -> str:
 
 
 def main() -> None:
-    """Write the three logo files into ``static/brand/``."""
+    """Write the four logo files into ``static/brand/``."""
     BRAND_DIR.mkdir(parents=True, exist_ok=True)
     for file_name, colours in (
         ("titan-logo.svg", LIGHT_PALETTE),
@@ -274,6 +280,8 @@ def main() -> None:
     mark_view_box = f"{tile_x} {tile_y} {tile_side} {tile_side}"
     mark = svg_document(mark_view_box, "TITAN", tile + network(LIGHT_PALETTE))
     (BRAND_DIR / "titan-mark.svg").write_text(mark, encoding="utf-8")
+    letters_only = svg_document(WORDMARK_VIEW_BOX, "TITAN", wordmark(INVERSE_PALETTE))
+    (BRAND_DIR / "titan-wordmark-inverse.svg").write_text(letters_only, encoding="utf-8")
     print(f"Wrote logo files to {BRAND_DIR.relative_to(PROJECT_DIR)}/")
 
 

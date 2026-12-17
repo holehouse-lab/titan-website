@@ -13,15 +13,19 @@ logo_alt = "TITAN"
 # Launch settings. None of these values are shown as copy on the site.
 # ---------------------------------------------------------------------------
 
-# The center's Google Form for inquiries, which is the main contact route.
-# While it is empty, no form button renders on the Contact page.
+# Optional Google Form for inquiries. While it is empty, no form button
+# renders on the Contact page.
 contact_form_url = ""
 contact_form_link_text = "Open the contact form"
 
-# Optional monitored center email address, shown beside the form button.
-# Leave it empty unless the center wants an email route as well.
-contact_email = ""
-contact_link_text = "Email TITAN"
+# Center email addresses. All three are listed in the footer of every page.
+# `contact_email` is the general address, also shown as a button in the
+# Contact page's "Start a conversation" section. The Join us page links
+# to the jobs address from content/join.toml, so change it there too.
+contact_email = "info@titan.science"
+contact_link_text = "Email info@titan.science"
+jobs_email = "jobs@titan.science"
+webmaster_email = "webmaster@titan.science"
 
 # Every page asks search engines not to index it until this is true, so the
 # prototype can be reviewed on GitHub Pages before the public launch.
@@ -56,7 +60,6 @@ mission = "Understanding how transcription factor isoforms shape gene regulation
 support_statement = "TITAN is supported by the National Human Genome Research Institute of the National Institutes of Health through the Centers of Excellence in Genomic Science program."
 program_link_text = "About the NHGRI CEGS program"
 program_link_url = "https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science"
-links = ["projects", "approaches", "resources", "join", "contact"]
 
 # ---------------------------------------------------------------------------
 # Pages, in navigation order. `nav` is "primary" for a tab in the header or

@@ -4,8 +4,9 @@
 # links straight to that section.
 #
 # Status messages stand in for openings and events until the center confirms
-# them. When the postdoc ad is posted, replace that section's `status` with
-# links = [{ text = "Read the postdoc ad", to = "https://..." }]
+# them. When the postdoc ad is posted, delete that section's `status` and add
+# { text = "Read the postdoc ad", to = "https://..." } to the start of its
+# `links`. The jobs address also appears in site.toml (`jobs_email`).
 
 seo_title = "Join Us | TITAN"
 meta_description = "Join TITAN as a postdoctoral researcher or graduate student, collaborate on transcription factor isoforms, or take part in training and seminars."
@@ -19,6 +20,7 @@ body = [
   "We are recruiting postdoctoral researchers across the TITAN laboratories. Our research spans experimental technology development, molecular and cellular studies, and computational analysis, and we especially welcome people who want to work across these areas.",
 ]
 status = "A job ad for TITAN postdoctoral positions is going up shortly and will be linked here."
+links = [{ text = "Email jobs@titan.science", to = "mailto:jobs@titan.science" }]
 
 [[sections]]
 anchor = "graduate-students"
@@ -42,7 +44,7 @@ anchor = "collaborate"
 heading = "Collaborate with TITAN"
 subheading = "For biologists, clinicians and method developers"
 body = [
-  "Are different isoforms of a transcription factor associated with a cell type, developmental transition or disease you study? Do you have evidence that protein forms from the same gene behave differently? We welcome ideas that could help prioritize informative isoforms and define new experimental questions.",
+  "Are different isoforms of a transcription factor associated with a cell type, developmental transition or disease you study? Do you have evidence that proteoforms (distinct molecular forms of a protein) from the same gene behave differently? We welcome ideas that could help prioritize informative isoforms and define new experimental questions.",
   "Collaborations may involve complementary datasets, model systems, reagents, functional assays or computational approaches. To start a conversation, tell us:",
 ]
 list = [
@@ -79,4 +81,4 @@ links = [
   { text = "Fuxman Bass Lab recruitment", to = "https://www.fuxmanlab.com/join-us" },
   { text = "Salomonis Lab application information", to = "https://www.cincinnatichildrens.org/research/divisions/b/bmi/labs/salomonis/contact" },
 ]
-button = { text = "Get in touch", to = "contact" }
+button = { text = "Email jobs@titan.science", to = "mailto:jobs@titan.science" }

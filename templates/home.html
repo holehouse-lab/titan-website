@@ -18,9 +18,12 @@
     </div>
     <div class="container hero-inner">
       <div class="hero-text">
-        {#- The name in large type, then what it stands for with the initials picked out. -#}
+        {#-
+          The name, drawn with the logo's own letters so it matches the header
+          logo, then what it stands for with the initials picked out.
+        -#}
         <h1 id="hero-heading" class="hero-name">
-          <span class="hero-acronym">{{ site.name }}</span>
+          <span class="hero-acronym"><img src="{{ asset('brand/titan-wordmark-inverse.svg') }}" alt="{{ site.name }}" width="1461" height="230"></span>
           <span class="hero-expansion">
             {% for item in page.hero.expansion %}
             {% if item.initial is defined and item.initial %}
