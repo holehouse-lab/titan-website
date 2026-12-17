@@ -354,22 +354,16 @@ code {
   color: var(--blue);
 }
 
-/* With eight tabs the header tightens in steps as the window narrows: first
-   the tab spacing, then the funder mark drops to its short name and the tabs
-   shrink a little, and finally the full-screen menu takes over. */
+/* With eight tabs the header runs out of room as the window narrows, and the
+   NHGRI logo is what gives way. So the tabs tighten first, then the
+   full-screen menu takes over while the logo is still easy to read. */
 @media (max-width: 1400px) {
-  .nav-list {
-    gap: 0;
-  }
-
-  .nav-list a {
-    padding-inline: 11px;
-  }
-}
-
-@media (max-width: 1300px) {
   .funder-program {
     display: none;
+  }
+
+  .nav-list {
+    gap: 0;
   }
 
   .nav-list a {
@@ -378,7 +372,7 @@ code {
   }
 }
 
-@media (max-width: 1120px) {
+@media (max-width: 1280px) {
   .nav-desktop {
     display: none;
   }

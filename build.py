@@ -52,6 +52,13 @@ NAV_GROUPS = ("primary", "none")
 EXTERNAL_PREFIXES = ("https://", "http://")
 PASSTHROUGH_PREFIXES = (*EXTERNAL_PREFIXES, "mailto:")
 
+# Files at the site root that tell search engines and AI tools what is here.
+# Each is a template of the same name. robots.txt (RFC 9309) says who may
+# visit, sitemap.xml (sitemaps.org) lists the pages, and llms.txt
+# (llmstxt.org) sums up the site in Markdown for AI tools.
+DISCOVERY_FILENAMES = ("robots.txt", "sitemap.xml", "llms.txt")
+SCHEMA_CONTEXT = "https://schema.org"
+
 # Shareable zip of the preview build. Unzipped, it is one folder holding a
 # launcher page and a site/ folder, so reviewers see a single obvious file to
 # double-click instead of a dozen page folders.
@@ -424,6 +431,160 @@ def make_asset_resolver(prefix: str) -> Callable[[str], str]:
     return resolve
 
 
+def make_public_url_resolver(site_url: str) -> Callable[[str], str]:
+    """Build the function that gives a page's full public address.
+
+    Links between pages are relative, but search engines and AI tools need
+    full addresses in canonical links, the sitemap and structured data.
+
+    Parameters
+    ----------
+    site_url : str
+        Public address of the site from ``site.toml``, e.g.
+        ``"https://titan.science"``.
+
+    Returns
+    -------
+    Callable[[str], str]
+        A function mapping a page slug to its full URL, ending in a slash.
+
+    Raises
+    ------
+    ValueError
+        If ``site_url`` is not an ``https://`` address or ends in a slash.
+    """
+    if not site_url.startswith("https://") or site_url.endswith("/"):
+        raise ValueError(
+            f"site_url must start with https:// and not end in a slash, got {site_url!r}."
+        )
+
+    def resolve(slug: str) -> str:
+        if slug == HOME_SLUG:
+            return f"{site_url}/"
+        return f"{site_url}/{slug}/"
+
+    return resolve
+
+
+def describe_organization(site: dict[str, Any], description: str) -> dict[str, Any]:
+    """Describe the center as a schema.org organization.
+
+    Parameters
+    ----------
+    site : dict[str, Any]
+        Parsed ``site.toml``.
+    description : str
+        One-sentence summary of the center.
+
+    Returns
+    -------
+    dict[str, Any]
+        A ``ResearchOrganization`` node for JSON-LD structured data.
+    """
+    site_url = site["site_url"]
+    contact_emails = {
+        "general inquiries": site["contact_email"],
+        "jobs": site["jobs_email"],
+        "website": site["webmaster_email"],
+    }
+    return {
+        "@type": "ResearchOrganization",
+        "@id": f"{site_url}/#organization",
+        "name": site["name"],
+        "alternateName": site["full_name"],
+        "url": f"{site_url}/",
+        "logo": f"{site_url}/{ASSET_SUBDIR}/brand/titan-logo.svg",
+        "description": description,
+        "funder": {
+            "@type": "Organization",
+            "name": site["funder"]["organization_name"],
+            "url": site["funder"]["organization_url"],
+        },
+        "contactPoint": [
+            {"@type": "ContactPoint", "contactType": purpose, "email": email}
+            for purpose, email in contact_emails.items()
+        ],
+    }
+
+
+def describe_person(site: dict[str, Any], person: dict[str, Any]) -> dict[str, Any]:
+    """Describe one investigator as a schema.org person.
+
+    Parameters
+    ----------
+    site : dict[str, Any]
+        Parsed ``site.toml``.
+    person : dict[str, Any]
+        One ``[[groups.people]]`` entry from ``members.toml``.
+
+    Returns
+    -------
+    dict[str, Any]
+        A ``Person`` node for JSON-LD structured data, linked to the center
+        through their role in it.
+    """
+    site_url = site["site_url"]
+    return {
+        "@type": "Person",
+        "@id": f"{site_url}/members/#{person['anchor']}",
+        "name": person["name"],
+        "url": person["links"][0]["to"],
+        "image": f"{site_url}/{ASSET_SUBDIR}/{person['photo']}",
+        "knowsAbout": person["focus"],
+        "affiliation": [
+            {"@type": "Organization", "name": institution} for institution in person["institutions"]
+        ],
+        "memberOf": {
+            "@type": "OrganizationRole",
+            "roleName": person["role"],
+            "memberOf": {"@id": f"{site_url}/#organization"},
+        },
+    }
+
+
+def build_structured_data(
+    slug: str, site: dict[str, Any], content: dict[str, dict[str, Any]]
+) -> dict[str, Any] | None:
+    """Build the machine-readable facts embedded in a page, if it has any.
+
+    The homepage says what the center is and the Members page says who is in
+    it. Everything comes from the content files, so it can't drift from the
+    visible text.
+
+    Parameters
+    ----------
+    slug : str
+        Page slug from the registry in ``site.toml``.
+    site : dict[str, Any]
+        Parsed ``site.toml``.
+    content : dict[str, dict[str, Any]]
+        Every page's parsed content file, by slug.
+
+    Returns
+    -------
+    dict[str, Any] or None
+        A JSON-LD document, or None for pages without structured data.
+    """
+    organization = describe_organization(site, content[HOME_SLUG]["meta_description"])
+    if slug == HOME_SLUG:
+        website = {
+            "@type": "WebSite",
+            "name": site["name"],
+            "alternateName": site["full_name"],
+            "url": organization["url"],
+            "publisher": {"@id": organization["@id"]},
+        }
+        return {"@context": SCHEMA_CONTEXT, "@graph": [organization, website]}
+    if slug == "members":
+        people = [
+            describe_person(site, person)
+            for group in content["members"]["groups"]
+            for person in group["people"]
+        ]
+        return {"@context": SCHEMA_CONTEXT, "@graph": [organization, *people]}
+    return None
+
+
 def validate_page_registry(pages: list[dict[str, Any]]) -> None:
     """Check the page registry in ``site.toml`` before rendering anything.
 
@@ -539,7 +700,7 @@ def render_page(
         This page's entry from the registry in ``site.toml``.
     shared_context : dict[str, Any]
         Template variables common to every page (site settings, navigation,
-        the page registry, the preview flag and the content reader).
+        the page registry, every page's content and the preview flag).
     environment : Environment
         Jinja2 environment from :func:`create_environment`.
     output_dir : Path
@@ -552,7 +713,7 @@ def render_page(
     """
     slug = page["slug"]
     prefix = root_prefix(slug)
-    content = load_toml(CONTENT_DIR / f"{slug}.toml")
+    content = shared_context["content"]
 
     # Preview builds get handed to reviewers who may open them straight from
     # disk, so their links name each index.html rather than relying on a server.
@@ -563,8 +724,9 @@ def render_page(
     template = environment.get_template(page["template"])
     html = template.render(
         **shared_context,
-        page=content,
+        page=content[slug],
         slug=slug,
+        structured_data=build_structured_data(slug, shared_context["site"], content),
         root=prefix,
         link=link,
         asset=make_asset_resolver(prefix),
@@ -574,6 +736,25 @@ def render_page(
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(html, encoding="utf-8")
     return output_path
+
+
+def write_discovery_files(
+    shared_context: dict[str, Any], environment: Environment, output_dir: Path
+) -> None:
+    """Write the root files that guide search engines and AI tools.
+
+    Parameters
+    ----------
+    shared_context : dict[str, Any]
+        Template variables from :func:`render_site`.
+    environment : Environment
+        Jinja2 environment from :func:`create_environment`.
+    output_dir : Path
+        Root of the rendered site.
+    """
+    for filename in DISCOVERY_FILENAMES:
+        text = environment.get_template(filename).render(**shared_context)
+        (output_dir / filename).write_text(text.rstrip() + "\n", encoding="utf-8")
 
 
 def copy_static_assets(output_dir: Path) -> None:
@@ -614,7 +795,13 @@ def render_site(output_dir: Path, preview: bool) -> list[Path]:
         "site": site,
         "nav": group_navigation(pages),
         "pages": {page["slug"]: page for page in pages},
+        "content": {
+            page["slug"]: load_toml(CONTENT_DIR / f"{page['slug']}.toml") for page in pages
+        },
         "preview": preview,
+        # Preview copies must stay out of search results whatever the setting.
+        "discoverable": site["allow_search_indexing"] and not preview,
+        "page_url": make_public_url_resolver(site["site_url"]),
         "is_external": is_external,
     }
     environment = create_environment()
@@ -622,6 +809,8 @@ def render_site(output_dir: Path, preview: bool) -> list[Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     written_pages = [render_page(page, shared_context, environment, output_dir) for page in pages]
     copy_static_assets(output_dir)
+    if shared_context["discoverable"]:
+        write_discovery_files(shared_context, environment, output_dir)
 
     # GitHub Pages would otherwise run Jekyll over the already-built output.
     (output_dir / ".nojekyll").touch()

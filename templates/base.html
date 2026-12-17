@@ -6,7 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.seo_title }}</title>
   <meta name="description" content="{{ page.meta_description }}">
-  {% if not site.allow_search_indexing %}
+  {% if discoverable %}
+  <link rel="canonical" href="{{ page_url(slug) }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page_url(slug) }}">
+  {% else %}
   <meta name="robots" content="noindex, nofollow">
   {% endif %}
   <meta property="og:site_name" content="{{ site.name }}">
@@ -19,6 +23,9 @@
   <link rel="icon" href="{{ asset('brand/titan-mark.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ asset('site.css') }}">
   <script src="{{ asset('site.js') }}" defer></script>
+  {% if discoverable and structured_data %}
+  <script type="application/ld+json">{{ structured_data | tojson }}</script>
+  {% endif %}
   {% block head %}{% endblock %}
 </head>
 <body>

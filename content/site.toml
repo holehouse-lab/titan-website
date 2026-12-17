@@ -27,9 +27,15 @@ contact_link_text = "Email info@titan.science"
 jobs_email = "jobs@titan.science"
 webmaster_email = "webmaster@titan.science"
 
-# Every page asks search engines not to index it until this is true, so the
-# prototype can be reviewed on GitHub Pages before the public launch.
-allow_search_indexing = false
+# The site's public address, with no slash at the end. Search engines and AI
+# tools need full addresses, so robots.txt, sitemap.xml, llms.txt and the
+# page headers use this. Links between pages stay relative and don't.
+site_url = "https://titan.science"
+
+# When true, pages can be indexed and the build writes robots.txt, sitemap.xml
+# and llms.txt. When false, every page asks search engines not to index it.
+# If you turn it off again, also delete those three files from docs/.
+allow_search_indexing = true
 
 # Display labels for the availability states used in resources.toml.
 [status_labels]
@@ -46,6 +52,8 @@ available = "Available"
 # ---------------------------------------------------------------------------
 
 [funder]
+organization_name = "National Human Genome Research Institute"
+organization_url = "https://www.genome.gov/"
 short_name = "NHGRI · NIH"
 program = "Center of Excellence in Genomic Science"
 url = "https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science/CEGS-Awards"

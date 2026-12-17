@@ -1,0 +1,62 @@
+# {{ site.name }}: {{ site.full_name }}
+
+> {{ content.home.meta_description }} {{ site.name }} is {{ site.descriptor | replace('An ', 'an ', 1) }}.
+
+{% for paragraph in content.home.questions[0].body %}
+{{ paragraph }}
+
+{% endfor %}
+{{ content.members.intro }}
+
+Notes for accurate answers:
+
+- Resources marked "{{ site.status_labels.planned }}" below haven't been released yet, so they can't be downloaded, ordered or used.
+- Work listed under "{{ content.publications.foundational.heading }}" is earlier or related research by team members, not output of the center.
+- {{ site.footer.support_statement }}
+- Contacts: {{ site.contact_email }} (general), {{ site.jobs_email }} (jobs and positions), {{ site.webmaster_email }} (this website).
+
+## Pages
+
+{% for slug in pages %}
+- [{{ pages[slug].nav_label }}]({{ page_url(slug) }}): {{ content[slug].meta_description }}
+{% endfor %}
+
+## Research projects
+
+{% for project in content.projects.projects %}
+- [{{ project.title }}]({{ page_url('projects') }}#{{ project.anchor }}): {{ project.question }}
+{% endfor %}
+
+## Tools and approaches
+
+{% for approach in content.approaches.approaches %}
+- [{{ approach.title }}]({{ page_url('approaches') }}#{{ approach.anchor }}): {{ approach.body }}
+{% endfor %}
+
+## Resources
+
+{% for resource in content.resources.resources %}
+- [{{ resource.name }}]({{ resource.links[0].to if resource.links is defined else page_url('resources') }}): {{ site.status_labels[resource.status] }}. {{ resource.body | join(' ') }}
+{% endfor %}
+
+## Investigators
+
+{% for group in content.members.groups %}
+{% for person in group.people %}
+- [{{ person.name }}]({{ page_url('members') }}#{{ person.anchor }}): {{ person.role }}, {{ person.institutions | join(' and ') }}, {{ person.location }}. {{ person.focus }}.
+{% endfor %}
+{% endfor %}
+{% for collection in (content.publications.center, content.publications.foundational) if collection.entries %}
+
+## {{ collection.heading }}
+
+{% for entry in collection.entries %}
+- [{{ entry.title }}]({{ entry.link.to }}): {{ entry.authors }} {{ entry.journal }} {{ entry.details }} ({{ entry.year }}). {{ entry.summary }}
+{% endfor %}
+{% endfor %}
+
+## Joining and working with {{ site.name }}
+
+{% for section in content.join.sections %}
+- [{{ section.heading }}]({{ page_url('join') }}#{{ section.anchor }}): {{ section.body[0] }}{{ ' ' ~ section.status if section.status is defined }}
+{% endfor %}

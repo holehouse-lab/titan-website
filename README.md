@@ -61,27 +61,3 @@ Browsers won't run the homepage animation from files opened off disk, so in the 
 2. Open the `TITAN website preview` folder and double-click `Open the TITAN website.html`.
 
 The site opens in their browser. Without an internet connection the pages still work, just in the computer's default font. After changing anything, re-run `python build.py --offline` (or `--zip`) and re-share.
-
-## Deploying to GitHub Pages
-
-1. Commit the project, including the built `docs/` folder.
-2. On GitHub, open Settings → Pages and choose "Deploy from a branch", branch `main`, folder `/docs`.
-
-All links are relative, so the site works both at `https://<user>.github.io/<repo>/` and on a custom domain. `docs/.nojekyll` stops GitHub from running Jekyll over the built files.
-
-`TITAN_website_copy_and_agent_handoff.md` is gitignored because its Part B is private build guidance. Keep it out of any public repository.
-
-## Before public launch
-
-The build prints a reminder for the first three items while they are unresolved.
-
-- **Contact.** The general (`contact_email`), jobs (`jobs_email`) and website (`webmaster_email`) addresses in `content/site.toml` are listed in every page's footer, and the general address is also a button on the Contact page. The Join us page links to the jobs address from `content/join.toml`, so change it there too. Check that each address is set up and forwards to the right people before launch. A Google Form is optional: set `contact_form_url` to add a form button beside the email one.
-- **Funder logo.** Put the official NHGRI/NIH logo file in `static/brand/` and set `logo` under `[funder]` in `content/site.toml` (for example `logo = "brand/nhgri-logo.svg"`). Until then a text badge reading "NHGRI · NIH" stands in. Check with the NHGRI program officer that the center may use the logo. The header mark and the homepage badge link to NHGRI's CEGS awards list (`url` under `[funder]`).
-- **Search indexing.** Set `allow_search_indexing = true` in `content/site.toml`. Until then every page carries `noindex, nofollow`.
-- **People.** Confirm names, roles and affiliations in `content/members.toml`. Add verified lab or profile links with a `links` array on each person.
-- **Resources.** When something is released, change its `status` in `content/resources.toml` and add a `links` array with the real access and documentation URLs.
-- **News, publications, events and openings.** Add confirmed items only (see the comments in `content/news.toml` and `content/publications.toml`). When the postdoc ad goes up, swap the `status` line in the Postdoctoral researchers section of `content/join.toml` for a `links` array pointing at it.
-- **Health and disease examples.** The four examples on the homepage (`[biology]` in `content/home.toml`) and the biology added to the research directions in `content/projects.toml` summarize published work, each linked to its PubMed record. Have a PI read them before launch.
-- **Award acknowledgment.** Confirm the support statement wording in `content/site.toml` and add an award number if NHGRI requires one.
-- **Identity.** Confirm the TITAN name and expansion. The logo and favicon in `static/brand/` are a redraw of the supplied TITAN logo in the site colors (`python tools/make_logo.py` regenerates them). Confirm the center is happy with it.
-- **Figures and photos.** The approach figures, portraits and animation came from the prototype site the center circulated. Confirm the center wants each one public, and that portrait sources are happy for them to be reused (credits are shown under each photo).

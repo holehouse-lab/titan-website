@@ -1,0 +1,6 @@
+# Everyone is welcome here, including search engines and AI tools.
+# A plain-text guide to the site: https://titan.science/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://titan.science/sitemap.xml

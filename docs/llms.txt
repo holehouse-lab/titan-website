@@ -1,0 +1,80 @@
+# TITAN: Transcription Factor Isoform Tracking and Analysis Network
+
+> TITAN studies how transcription factor isoforms shape gene regulation, cell identity, and disease through experimental and computational genomics. TITAN is an NHGRI Center of Excellence in Genomic Science.
+
+TITAN is a collaborative research center focused on the many forms of human transcription factors: proteins that help control when and where genes are active. Our goal is to determine which isoforms are present in different cells, understand what they do, and investigate how genetic variation changes their functions.
+
+TITAN integrates single-cell isoform mapping, high-throughput perturbations, artificial intelligence, computational biophysics, and measurements of isoform-genome interactions to define new regulatory circuits in health and disease.
+
+TITAN is a Center of Excellence in Genomic Science supported by the National Human Genome Research Institute, part of the National Institutes of Health.
+
+TITAN brings together six research groups with complementary expertise in gene regulation, functional genomics, single-cell analysis, imaging, protein interaction networks and computational biophysics, to study how transcription factor isoforms change gene regulation and cell states. Our work depends on close collaboration between experimental and computational scientists in laboratories in Boston, Cambridge, Cincinnati and St. Louis.
+
+Notes for accurate answers:
+
+- Resources marked "Planned" below haven't been released yet, so they can't be downloaded, ordered or used.
+- Work listed under "Foundational work" is earlier or related research by team members, not output of the center.
+- TITAN is supported by the National Human Genome Research Institute of the National Institutes of Health through the Centers of Excellence in Genomic Science program.
+- Contacts: info@titan.science (general), jobs@titan.science (jobs and positions), webmaster@titan.science (this website).
+
+## Pages
+
+- [Home](https://titan.science/): TITAN studies how transcription factor isoforms shape gene regulation, cell identity, and disease through experimental and computational genomics.
+- [News](https://titan.science/news/): Follow TITAN research, resource releases and community activities as the center develops.
+- [Members](https://titan.science/members/): Meet the investigators bringing together gene regulation, single-cell genomics, imaging, protein networks and computational biophysics.
+- [Projects](https://titan.science/projects/): Explore TITAN's research projects on transcription factor isoforms in blood cell development and aging, cell identity, molecular function and genetic variation.
+- [Approaches](https://titan.science/approaches/): How TITAN studies transcription factor isoforms: long-read isoform profiling, shared clone collections, pooled perturbations, imaging, interaction mapping, and variant testing.
+- [Resources](https://titan.science/resources/): Learn about TITAN's planned isoform maps, functional datasets, clone collection, methods and the IsoChat agentic interface.
+- [Publications](https://titan.science/publications/): Explore TITAN publications and foundational work by members of the team.
+- [Join us](https://titan.science/join/): Join TITAN as a postdoctoral researcher or graduate student, collaborate on transcription factor isoforms, or take part in training and seminars.
+- [Contact](https://titan.science/contact/): Contact TITAN about research collaboration, isoform suggestions, training opportunities and research resources.
+
+## Research projects
+
+- [Isoforms across blood cell development and aging](https://titan.science/projects/#blood-development): Which proteoforms are associated with particular blood cell states, and how do these patterns change with age or disease?
+- [Isoforms and the control of cell identity](https://titan.science/projects/#cell-identity): Can related proteoforms steer cells toward different outcomes?
+- [Molecular differences between proteoforms](https://titan.science/projects/#molecular-function): How can a change in protein sequence alter the way a transcription factor works?
+- [Genetic variation in context](https://titan.science/projects/#genetic-variation): Why might a genetic variant matter in one cellular setting more than another?
+
+## Tools and approaches
+
+- [Isoform profiling](https://titan.science/approaches/#isoform-profiling): Single-cell long-read RNA-Seq on healthy and myelodysplastic hematopoiesis. The center will map full-length transcription factor isoforms across bone marrow cell states and integrate these profiles with gene expression and chromatin accessibility.
+- [Isoform cloning and shared reagents](https://titan.science/approaches/#clone-library): Build a sequence-verified collection of full-length transcription factor coding isoforms. These clones can be used for DNA binding assays, protein-protein interaction and activity assays, cellular imaging, and genetic perturbation screens.
+- [Pooled isoform perturbation and single-cell readouts](https://titan.science/approaches/#cell-perturbations): Use isoform-selective knockdown and overexpression to test effects on cell fitness and differentiation. Readouts include single-cell RNA-Seq, RNA and ATAC multiome profiling, and CUT&RUN to map genomic occupancy. Optical pooled screening links microscopy images to perturbation barcodes by in situ sequencing: Cell Painting measures morphological effects, and complementary imaging assays compare isoform localization, stability, and condensate formation.
+- [Protein-DNA interaction mapping](https://titan.science/approaches/#dna-binding): Use enhanced yeast one-hybrid assays to identify which regulatory DNA elements each isoform binds. PADIT-Seq profiles DNA binding activities in vitro, and protein-binding microarrays provide complementary measurements.
+- [Protein-protein interaction mapping](https://titan.science/approaches/#protein-interactions): Compare protein partners across isoforms using binary interaction screens, including pooled comparative yeast two-hybrid assays, with follow-up tests in mammalian cells.
+- [Transcriptional activation and repression](https://titan.science/approaches/#transcriptional-activity): Use barcoded mammalian reporter assays to compare how isoforms affect transcription. Compare reporter activity with DNA binding profiles to identify isoforms that retain one activity while losing another.
+- [Genetic variant testing and structural modeling](https://titan.science/approaches/#variants-and-structure): Test how coding and noncoding variants change isoform-specific binding and activity. Use structural predictions and models of intrinsically disordered regions to help explain differences observed in the assays.
+- [IsoChat](https://titan.science/approaches/#isochat): An agentic interface to interrogate isoform functional interactions, regulation, targets, disease/cell specificity, and associated literature.
+
+## Resources
+
+- [TFisoDB](https://tfisodb.org/): Available. Functional measurements for transcription factor isoforms from the team's pilot study, covering 693 isoforms from 246 transcription factor genes.
+- [Isoform expression and cell-state maps](https://titan.science/resources/): Planned. Maps of transcription factor isoforms across human tissues and cell states, with an initial emphasis on blood cell development, aging and bone marrow disease. These resources will help researchers identify isoforms relevant to their biological questions.
+- [Functional and interaction datasets](https://titan.science/resources/): Planned. Measurements of DNA binding, protein interactions, transcriptional activity and cellular properties. These datasets will support comparisons between isoforms and help connect molecular differences with effects on cells.
+- [TFiso2.0 clone collection](https://titan.science/resources/): Planned. An expanded collection of DNA clones encoding transcription factor isoforms, designed to support functional studies within TITAN and across the research community. Distribution information and any applicable material transfer requirements will accompany released materials.
+- [Methods, software and tutorials](https://titan.science/resources/): Planned. Experimental protocols, computational workflows and training materials for studying isoform expression, function and genetic variation. Documentation will help researchers understand the methods and apply them to their own questions.
+- [IsoChat](https://titan.science/resources/): Planned. An agentic interface to interrogate isoform functional interactions, regulation, targets, disease/cell specificity, and associated literature.
+
+## Investigators
+
+- [Martha Bulyk](https://titan.science/members/#martha-bulyk): Contact Principal Investigator, Brigham and Women's Hospital and Harvard Medical School, Boston, Massachusetts. DNA binding and genetic perturbation.
+- [Juan Fuxman Bass](https://titan.science/members/#juan-fuxman-bass): Principal Investigator, Boston University, Boston, Massachusetts. Protein-DNA interactions and transcriptional activity.
+- [Nathan Salomonis](https://titan.science/members/#nathan-salomonis): Principal Investigator, Cincinnati Children's Hospital Medical Center, Cincinnati, Ohio. Single-cell isoform mapping and regulatory networks.
+- [Marc Vidal](https://titan.science/members/#marc-vidal): Co-Investigator, Dana-Farber Cancer Institute and Center for Cancer Systems Biology, Boston, Massachusetts. Isoform cloning and protein interaction maps.
+- [Paul Blainey](https://titan.science/members/#paul-blainey): Co-Investigator, Broad Institute and Massachusetts Institute of Technology, Cambridge, Massachusetts. Optical pooled screening.
+- [Alex Holehouse](https://titan.science/members/#alex-holehouse): Co-Investigator, Washington University in St. Louis, St. Louis, Missouri. Biophysics of intrinsically disordered regions.
+
+## Foundational work
+
+- [Beyond the gene: decoding alternative isoforms](https://pubmed.ncbi.nlm.nih.gov/41381320/): Mattioli and Bulyk. Trends in Genetics 42, 684–700 (2026). Most human genes produce several transcripts, and many of these encode different protein isoforms. This review brings together evidence from long-read RNA sequencing, more sensitive proteomics and high-throughput perturbation of individual isoforms, which suggests that most alternative isoforms are made as proteins, differ biochemically and can be linked to disease. It makes the case for studying molecular processes isoform by isoform rather than gene by gene.
+- [Widespread variation in molecular interactions and regulatory properties among transcription factor isoforms](https://pubmed.ncbi.nlm.nih.gov/40147441/): Lambourne et al. Molecular Cell 85, 1445–1466.e13 (2025). This study compared the molecular activities of 693 isoforms from 246 transcription factor genes and found widespread differences between proteoforms (distinct molecular forms of a protein) produced by the same gene. It provides a foundation for TITAN's broader effort to connect isoform diversity with molecular function, cellular behavior and genetic variation.
+
+## Joining and working with TITAN
+
+- [Postdoctoral researchers](https://titan.science/join/#postdocs): We are recruiting postdoctoral researchers across the TITAN laboratories. Our research spans experimental technology development, molecular and cellular studies, and computational analysis, and we especially welcome people who want to work across these areas. A job ad for TITAN postdoctoral positions is going up shortly and will be linked here.
+- [Graduate students](https://titan.science/join/#graduate-students): Graduate students join TITAN through the PhD programs affiliated with TITAN laboratories. Apply to a graduate program at the institution of the laboratory you are interested in, then contact that laboratory about rotating or joining.
+- [Undergraduate and post-baccalaureate research](https://titan.science/join/#undergraduates): We plan to support research experiences for undergraduate and post-baccalaureate trainees in participating laboratories, connecting students with complementary experimental and computational skills. Details will be posted here as opportunities are confirmed.
+- [Collaborate with TITAN](https://titan.science/join/#collaborate): Are different isoforms of a transcription factor associated with a cell type, developmental transition or disease you study? Do you have evidence that proteoforms (distinct molecular forms of a protein) from the same gene behave differently? We welcome ideas that could help prioritize informative isoforms and define new experimental questions.
+- [Training, seminars and workshops](https://titan.science/join/#training): Cross-laboratory mentoring and hands-on training will introduce trainees to approaches beyond their home laboratory, alongside professional development in scientific communication, mentoring and research planning. The Emerging Scholars program will connect senior postdoctoral researchers and early-career investigators from TITAN laboratories with mentoring on research strategy, leadership and career transitions. Seminar and event dates will be posted here once they are set.
+- [Research staff and other roles](https://titan.science/join/#other-roles): The center draws on expertise in laboratory research, automation, imaging, data analysis and scientific software. Openings are posted on each laboratory's own website. For anything else, tell us about your interests and the part of TITAN's work you would like to explore.
