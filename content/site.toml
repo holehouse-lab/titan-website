@@ -39,16 +39,17 @@ available = "Available"
 # ---------------------------------------------------------------------------
 # Funder. Shown beside the TITAN logo in the header and as a badge in the
 # homepage hero, both linking to NHGRI's list of CEGS awards. `logo` is a
-# path inside static/ for the official NHGRI/NIH artwork once the center
-# supplies it (for example "brand/nhgri-logo.svg"); while it is empty, a text
-# badge stands in.
+# path inside static/ for the NHGRI/NIH logo in the header; set it to "" to
+# show a text badge (short_name over program) instead. brand/nhgri-logo.svg
+# is a vector redraw made by tools/make_nhgri_logo.py; swap in NHGRI's own
+# file if they supply one.
 # ---------------------------------------------------------------------------
 
 [funder]
 short_name = "NHGRI · NIH"
 program = "Center of Excellence in Genomic Science"
 url = "https://www.genome.gov/Funded-Programs-Projects/Centers-of-Excellence-in-Genomic-Science/CEGS-Awards"
-logo = ""
+logo = "brand/nhgri-logo.svg"
 logo_alt = "National Human Genome Research Institute, National Institutes of Health"
 
 # ---------------------------------------------------------------------------
