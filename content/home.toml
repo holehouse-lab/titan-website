@@ -1,7 +1,7 @@
 # Homepage copy (A1). Buttons point at page slugs from site.toml.
 
 seo_title = "TITAN | Transcription Factor Isoform Research"
-meta_description = "TITAN studies how transcription factor isoforms shape gene regulation, cell identity and disease through experimental and computational genomics."
+meta_description = "TITAN studies how transcription factor isoforms shape gene regulation, cell identity, and disease through experimental and computational genomics."
 
 # The hero opens with the name in large type and what it stands for. Words
 # marked `initial` have their first letter picked out, spelling TITAN.
@@ -69,8 +69,8 @@ sources = [
 [biology.next]
 heading = "From single genes to thousands of isoforms"
 body = [
-  "Each of these examples was worked out one gene at a time. The team's pilot study compared 693 isoforms from 246 transcription factor genes side by side and found widespread variation in their molecular interactions and regulatory properties.",
-  "TITAN scales this up. We will map which isoforms are made in different cell states, compare thousands of them in the lab and test whether genetic variants affect different isoforms in different ways. We start with blood cell development, aging and bone marrow disease. Myelodysplastic syndromes, a group of bone marrow disorders, often carry mutations in the splicing machinery itself, which makes them a natural place to ask how changes in isoforms relate to disease.",
+  "Each of these examples was painstakingly elucidated one gene at a time. In our first major study (Lambourne, Mattioli et al. Mol. Cell 2025) we compared 693 isoforms from 246 transcription factors side by side, revealing widespread variation in their molecular interactions and regulatory properties. While historically assessing isoform differences has been technically challenging, our work highlights how TF isoforms can act to rewire gene expression, molecular function, and cell fate.",
+  "TITAN further scales our invesigation. We will map which isoforms are made in different cell states, compare thousands of different isoforms in the lab, and test whether genetic variants affect different isoforms in different ways. Our biological foci are around blood cell development, aging and bone marrow disease. Furthermore, myelodysplastic syndromes – a group of bone marrow disorders – often carry mutations in the splicing machinery itself, which makes them a natural place to ask how changes in isoforms relate to disease.",
 ]
 sources = [
   { text = "Lambourne et al., Molecular Cell (2025)", to = "https://pubmed.ncbi.nlm.nih.gov/40147441/" },
@@ -82,22 +82,22 @@ secondary_button = { text = "See our projects", to = "projects" }
 [[questions]]
 heading = "What is TITAN?"
 body = [
-  "TITAN is a collaborative research center focused on the many forms of human transcription factors: proteins that help control when and where genes are active. We aim to discover which isoforms are present in different cells, understand what they do and investigate how genetic variation changes their functions.",
-  "TITAN integrates single-cell isoform mapping, high-throughput perturbations, artificial intelligence and measurements of isoform-genome interactions to define new regulatory circuits in health and disease.",
+  "TITAN is a collaborative research center focused on the many forms of human transcription factors: proteins that help control when and where genes are active. Our goal is to determine which isoforms are present in different cells, understand what they do, and investigate how genetic variation changes their functions.",
+  "TITAN integrates single-cell isoform mapping, high-throughput perturbations, artificial intelligence, computational biophysics, and measurements of isoform-genome interactions to define new regulatory circuits in health and disease.",
   "TITAN is a Center of Excellence in Genomic Science supported by the National Human Genome Research Institute, part of the National Institutes of Health.",
 ]
 
 [[questions]]
 heading = "Why study different forms of the same protein?"
 body = [
-  "A gene can be read and its RNA processed in different ways, producing related proteins with different sequences. These protein isoforms can recognize different DNA sequences, interact with different partners or act in different parts of a cell. Some may even have opposing effects.",
-  "Understanding a gene therefore requires understanding the proteoforms it produces. TITAN will study these differences systematically to reveal a layer of gene regulation that is often missed when a gene is treated as a single unit.",
+  "A gene can be read and its RNA processed in different ways, producing related proteins with different sequences. These protein isoforms (proteoforms) can recognize different DNA sequences, interact with different partners or act in different parts of a cell. Some may even have opposing effects.",
+  "Understanding a gene therefore requires understanding the proteoforms it produces. TITAN studies these differences systematically to reveal a layer of complex regulatory biology that is often missed when a gene is treated as a single unit.",
 ]
 
 [[questions]]
-heading = "How will TITAN connect molecules to cell behavior?"
+heading = "How will TITAN connect molecules to cellular form and function?"
 body = [
-  "We will combine maps of isoform expression with experiments that compare how isoforms work. These studies will examine DNA binding, protein interactions, gene activation and repression, and the location and behavior of proteins inside cells.",
+  "We will combine and integrate maps of isoform expression patterns across different cells and tissues with functional and biochemical assays that allow us to assess isoform behavior. These studies will examine DNA binding, protein interactions, gene activation and repression, and the location and behavior of proteins inside cells.",
   "By changing the levels of individual isoforms and measuring the resulting effects, we aim to understand how molecular differences influence cell growth, differentiation and identity. Computational models will help explain those differences and guide experiments.",
 ]
 
