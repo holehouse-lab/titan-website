@@ -110,6 +110,22 @@ def test_preview_copy_stays_out_of_search(tmp_path: Path) -> None:
         assert not (tmp_path / filename).exists()
 
 
+def test_postdoc_ad_is_linked_and_published(public_site: Path) -> None:
+    join = (public_site / "join" / "index.html").read_text(encoding="utf-8")
+    links = re.findall(r'href="([^"]+\.pdf)"', join)
+    assert links, "The Join us page links to no PDF"
+    for link in links:
+        assert (public_site / "join" / link).resolve().is_file(), link
+    guide = (public_site / "llms.txt").read_text(encoding="utf-8")
+    assert re.search(rf"\]\({re.escape(SITE_URL)}/assets/docs/[^)]+\.pdf\)", guide)
+
+
+def test_link_to_a_missing_file_stops_the_build() -> None:
+    resolve = build.make_link_resolver("../", {"home"}, asset=build.make_asset_resolver("../"))
+    with pytest.raises(FileNotFoundError):
+        resolve("asset:docs/not-a-real-file.pdf")
+
+
 @pytest.mark.parametrize("site_url", ["http://titan.science", "https://titan.science/"])
 def test_malformed_site_address_stops_the_build(site_url: str) -> None:
     with pytest.raises(ValueError):

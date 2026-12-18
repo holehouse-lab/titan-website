@@ -52,6 +52,10 @@ NAV_GROUPS = ("primary", "none")
 EXTERNAL_PREFIXES = ("https://", "http://")
 PASSTHROUGH_PREFIXES = (*EXTERNAL_PREFIXES, "mailto:")
 
+# Content links starting with this point at a file in static/, for example
+# "asset:docs/postdoc-ad.pdf", rather than at a page.
+ASSET_LINK_PREFIX = "asset:"
+
 # Files at the site root that tell search engines and AI tools what is here.
 # Each is a template of the same name. robots.txt (RFC 9309) says who may
 # visit, sitemap.xml (sitemaps.org) lists the pages, and llms.txt
@@ -85,7 +89,7 @@ PACKAGE_LAUNCHER_HTML = f"""<!DOCTYPE html>
 # and serves it to itself from memory, which works from disk.
 OFFLINE_HTML_PATH = PROJECT_DIR / "TITAN-website-preview.html"
 OFFLINE_TEXT_SUFFIXES = (".html", ".css", ".js", ".json", ".svg", ".txt")
-OFFLINE_BINARY_SUFFIXES = (".png", ".webp")
+OFFLINE_BINARY_SUFFIXES = (".png", ".webp", ".pdf")
 OFFLINE_PAYLOAD_PLACEHOLDER = "__SITE_FILES__"
 BYTES_PER_MB = 1_000_000
 
@@ -117,9 +121,9 @@ OFFLINE_LOADER_HTML = """<!DOCTYPE html>
   const blobURLs = new Map();
   const mimeTypes = {
     css: 'text/css', js: 'text/javascript', json: 'application/json', png: 'image/png',
-    svg: 'image/svg+xml', txt: 'text/plain', webp: 'image/webp',
+    svg: 'image/svg+xml', txt: 'text/plain', webp: 'image/webp', pdf: 'application/pdf',
   };
-  const binaryTypes = new Set(['png', 'webp']);
+  const binaryTypes = new Set(['png', 'webp', 'pdf']);
   const homePage = 'index.html';
   let files;
   let currentPage;
@@ -187,6 +191,8 @@ OFFLINE_LOADER_HTML = """<!DOCTYPE html>
         node.setAttribute(name, localFile(reference, page));
         if (node.tagName !== 'A' || name !== 'href') continue;
         if (url.origin === localOrigin && pathFor(url).endsWith('.html')) node.target = '_top';
+        // A PDF would otherwise replace the page inside the preview's frame.
+        if (url.origin === localOrigin && pathFor(url).endsWith('.pdf')) node.target = '_blank';
         if (url.protocol === 'https:' && url.origin !== localOrigin) {
           node.target = '_blank';
           node.rel = 'noopener';
@@ -347,14 +353,18 @@ def is_external(target: str) -> bool:
 
 
 def make_link_resolver(
-    prefix: str, known_slugs: set[str], explicit_index: bool = False
+    prefix: str,
+    known_slugs: set[str],
+    explicit_index: bool = False,
+    asset: Callable[[str], str] | None = None,
 ) -> Callable[[str], str]:
     """Build the function templates use to turn link targets into hrefs.
 
     Content files refer to internal pages by slug (``"projects"``) rather than
     by path, so a page can move without editing every button that points to
     it. A slug may carry a fragment (``"join#collaborate"``) to link to one
-    section of the page.
+    section of the page, and ``"asset:<path>"`` links to a file in ``static/``
+    such as a PDF.
 
     Parameters
     ----------
@@ -368,6 +378,9 @@ def make_link_resolver(
         ``index.html``, but a browser opening files straight from disk shows a
         folder listing instead, so builds meant to be opened that way need
         this. Defaults to False, which gives the clean URLs used on GitHub Pages.
+    asset : Callable[[str], str] or None, optional
+        Resolver from :func:`make_asset_resolver` for ``"asset:"`` links,
+        which checks that the file exists. Without it, such links are an error.
 
     Returns
     -------
@@ -379,11 +392,17 @@ def make_link_resolver(
     def resolve(target: str) -> str:
         if target.startswith(PASSTHROUGH_PREFIXES):
             return target
+        if target.startswith(ASSET_LINK_PREFIX):
+            if asset is None:
+                raise ValueError(
+                    f"Link target {target!r} names a file, but no asset resolver was given."
+                )
+            return asset(target.removeprefix(ASSET_LINK_PREFIX))
         slug, has_fragment, fragment = target.partition("#")
         if slug not in known_slugs:
             raise ValueError(
-                f"Link target {target!r} is neither a page slug in site.toml "
-                "nor an http(s)/mailto URL."
+                f"Link target {target!r} is neither a page slug in site.toml, "
+                f"an {ASSET_LINK_PREFIX!r} file nor an http(s)/mailto URL."
             )
         if has_fragment and not fragment:
             raise ValueError(f"Link target {target!r} ends in an empty '#' fragment.")
@@ -717,8 +736,9 @@ def render_page(
 
     # Preview builds get handed to reviewers who may open them straight from
     # disk, so their links name each index.html rather than relying on a server.
+    asset = make_asset_resolver(prefix)
     link = make_link_resolver(
-        prefix, set(shared_context["pages"]), explicit_index=shared_context["preview"]
+        prefix, set(shared_context["pages"]), explicit_index=shared_context["preview"], asset=asset
     )
 
     template = environment.get_template(page["template"])
@@ -729,7 +749,7 @@ def render_page(
         structured_data=build_structured_data(slug, shared_context["site"], content),
         root=prefix,
         link=link,
-        asset=make_asset_resolver(prefix),
+        asset=asset,
     )
 
     output_path = page_output_path(slug, output_dir)
@@ -802,6 +822,13 @@ def render_site(output_dir: Path, preview: bool) -> list[Path]:
         # Preview copies must stay out of search results whatever the setting.
         "discoverable": site["allow_search_indexing"] and not preview,
         "page_url": make_public_url_resolver(site["site_url"]),
+        # Full addresses for any content link, for files read away from the
+        # site (llms.txt), where relative links mean nothing.
+        "absolute_link": make_link_resolver(
+            f"{site['site_url']}/",
+            {page["slug"] for page in pages},
+            asset=make_asset_resolver(f"{site['site_url']}/"),
+        ),
         "is_external": is_external,
     }
     environment = create_environment()

@@ -58,5 +58,5 @@ Notes for accurate answers:
 ## Joining and working with {{ site.name }}
 
 {% for section in content.join.sections %}
-- [{{ section.heading }}]({{ page_url('join') }}#{{ section.anchor }}): {{ section.body[0] }}{{ ' ' ~ section.status if section.status is defined }}
+- [{{ section.heading }}]({{ page_url('join') }}#{{ section.anchor }}): {{ section.body[0] }}{{ ' ' ~ section.status if section.status is defined }}{% if section.links is defined %} Links: {% for target in section.links %}[{{ target.text }}]({{ absolute_link(target.to) }}){{ ', ' if not loop.last else '.' }}{% endfor %}{% endif +%}
 {% endfor %}

@@ -4,9 +4,9 @@
 # links straight to that section.
 #
 # Status messages stand in for openings and events until the center confirms
-# them. When the postdoc ad is posted, delete that section's `status` and add
-# { text = "Read the postdoc ad", to = "https://..." } to the start of its
-# `links`. The jobs address also appears in site.toml (`jobs_email`).
+# them. The postdoc ad is a PDF in static/docs/, linked with an "asset:" path;
+# to post a new version, add the file there and change the path below. The
+# jobs address also appears in site.toml (`jobs_email`).
 
 seo_title = "Join Us | TITAN"
 meta_description = "Join TITAN as a postdoctoral researcher or graduate student, collaborate on transcription factor isoforms, or take part in training and seminars."
@@ -19,8 +19,10 @@ heading = "Postdoctoral researchers"
 body = [
   "We are recruiting postdoctoral researchers across the TITAN laboratories. Our research spans experimental technology development, molecular and cellular studies, and computational analysis, and we especially welcome people who want to work across these areas.",
 ]
-status = "A job ad for TITAN postdoctoral positions is going up shortly and will be linked here."
-links = [{ text = "Email jobs@titan.science", to = "mailto:jobs@titan.science" }]
+links = [
+  { text = "Read the postdoc ad (PDF)", to = "asset:docs/postdoc_fellowship_2026_12_17.pdf" },
+  { text = "Email jobs@titan.science", to = "mailto:jobs@titan.science" },
+]
 
 [[sections]]
 anchor = "graduate-students"
